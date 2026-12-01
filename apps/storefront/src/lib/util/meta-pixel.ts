@@ -27,9 +27,12 @@ declare global {
 /** The catalog feed uses the variant SKU as the item's content ID. */
 export function getMetaCatalogContentId(
   productId?: string | null,
-  variantSku?: string | null
+  variantSku?: string | null,
+  variantCount = 1
 ) {
-  return variantSku?.trim() || productId?.trim() || undefined
+  const sku = variantSku?.trim()
+  if (sku) return sku
+  return variantCount === 1 ? productId?.trim() || undefined : undefined
 }
 
 export function hasMetaMarketingConsent() {
