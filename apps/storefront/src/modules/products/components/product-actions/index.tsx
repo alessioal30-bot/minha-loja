@@ -6,6 +6,12 @@ import { HttpTypes } from "@medusajs/types"
 import { Button } from "@modules/common/components/ui"
 import Divider from "@modules/common/components/divider"
 import OptionSelect from "@modules/products/components/product-actions/option-select"
+import {
+  getMetaCatalogContentId,
+  META_CONSENT_EVENT,
+  META_PIXEL_READY_EVENT,
+  trackMetaEvent,
+} from "@lib/util/meta-pixel"
 import { isEqual } from "lodash"
 import { useParams, usePathname, useSearchParams } from "next/navigation"
 import { useEffect, useMemo, useRef, useState } from "react"
@@ -58,6 +64,39 @@ export default function ProductActions({
       return isEqual(variantOptions, options)
     })
   }, [product.variants, options])
+
+  const lastViewedContentId = useRef<string | null>(null)
+
+  useEffect(() => {
+    const contentId = getMetaCatalogContentId(
+      product.id,
+      selectedVariant?.sku,
+      product.variants?.length ?? 0
+    )
+
+    const sendViewContent = () => {
+      if (!contentId || !selectedVariant) return
+      if (lastViewedContentId.current === contentId) return
+
+      const sent = trackMetaEvent("ViewContent", {
+        content_ids: [contentId],
+        content_type: "product",
+        content_name: product.title,
+        value: selectedVariant.calculated_price?.calculated_amount,
+        currency:
+          selectedVariant.calculated_price?.currency_code?.toUpperCase() || "BRL",
+      })
+      if (sent) lastViewedContentId.current = contentId
+    }
+
+    sendViewContent()
+    window.addEventListener(META_CONSENT_EVENT, sendViewContent)
+    window.addEventListener(META_PIXEL_READY_EVENT, sendViewContent)
+    return () => {
+      window.removeEventListener(META_CONSENT_EVENT, sendViewContent)
+      window.removeEventListener(META_PIXEL_READY_EVENT, sendViewContent)
+    }
+  }, [selectedVariant, product.id, product.title, product.variants?.length])
 
   // update the options when a variant is selected
   const setOptionValue = (optionId: string, value: string) => {
@@ -126,13 +165,32 @@ export default function ProductActions({
 
     setIsAdding(true)
 
-    await addToCart({
-      variantId: selectedVariant.id,
-      quantity: 1,
-      countryCode,
-    })
+    try {
+      await addToCart({
+        variantId: selectedVariant.id,
+        quantity: 1,
+        countryCode,
+      })
 
-    setIsAdding(false)
+      const contentId = getMetaCatalogContentId(
+        product.id,
+        selectedVariant.sku,
+        product.variants?.length ?? 0
+      )
+      if (contentId) {
+        trackMetaEvent("AddToCart", {
+          content_ids: [contentId],
+          content_type: "product",
+          content_name: product.title,
+          contents: [{ id: contentId, quantity: 1 }],
+          value: selectedVariant.calculated_price?.calculated_amount,
+          currency:
+            selectedVariant.calculated_price?.currency_code?.toUpperCase() || "BRL",
+        })
+      }
+    } finally {
+      setIsAdding(false)
+    }
   }
 
   return (
