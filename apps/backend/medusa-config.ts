@@ -13,6 +13,7 @@ export default defineConfig({
     }
   },
   admin: {
+backendUrl: process.env.MEDUSA_BACKEND_URL || 'https://api.apcmcomercioesrvltda.com.br',
 disable: false,
 vite: (config) => {
 config.server.allowedHosts = [
