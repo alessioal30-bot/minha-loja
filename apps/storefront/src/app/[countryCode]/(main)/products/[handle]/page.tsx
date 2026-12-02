@@ -12,8 +12,12 @@ type Props = {
 
 export async function generateStaticParams() {
   try {
+    // Brazil is the active storefront market; other country routes remain
+    // available through on-demand rendering.
     const countryCodes = await listRegions().then((regions) =>
-      regions?.map((r) => r.countries?.map((c) => c.iso_2)).flat()
+      regions
+        ?.flatMap((region) => region.countries?.map((country) => country.iso_2) ?? [])
+        .filter((countryCode) => countryCode === "br")
     )
 
     if (!countryCodes) {
