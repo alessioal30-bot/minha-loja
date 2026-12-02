@@ -20,15 +20,15 @@ type Props = {
 }
 
 export async function generateStaticParams() {
-  const product_categories = await listCategories()
+  // The build needs only category handles; avoid fetching the full product tree.
+  const product_categories = await listCategories({ fields: "handle" })
 
   if (!product_categories) {
     return []
   }
 
-  const countryCodes = await listRegions().then((regions: StoreRegion[]) =>
-    regions?.map((r) => r.countries?.map((c) => c.iso_2)).flat()
-  )
+  // Brazil is the active storefront market. Other countries render on demand.
+  const countryCodes = ["br"]
 
   const categoryHandles = product_categories.map(
     (category: HttpTypes.StoreProductCategory) => category.handle

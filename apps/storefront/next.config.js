@@ -9,7 +9,6 @@ const S3_PATHNAME = process.env.MEDUSA_CLOUD_S3_PATHNAME
  * @type {import('next').NextConfig}
  */
 const nextConfig = {
-  output: "standalone",
   reactStrictMode: true,
   // Redireciona a raiz que está dando erro diretamente para a sua loja ativa
   async redirects() {
