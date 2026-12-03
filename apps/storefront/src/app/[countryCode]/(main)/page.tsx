@@ -60,8 +60,6 @@ export default async function Home(props: {
         </div>
       </section>
 
-      <section className="w-full bg-white" data-banner-id="schalk-crosby"><img src="/images/campanha-schalk-crosby-8990-20261026/06-montagem-cinco-modelos.png" alt="SCHALK + CROSBY: 3 camisetas básicas por R$ 149,90. Avulsa R$ 79,90. Combine cores, tamanhos e marcas, masculinas e femininas." loading="lazy" decoding="async" className="block w-full h-auto" /></section>
-
       <section className="w-full bg-white"><img src="/images/banner-mary-kay-novo.png" alt="Mary Kay - Amanda Cordeiro - WhatsApp +55 84 9989-3205" loading="lazy" decoding="async" className="block w-full h-auto" /></section>
 
       <section className="w-full bg-white"><img src="/images/banner-nutricao-alimentar.png" alt="Nutricao Alimentar - AM Suplementos e Vestuario" loading="lazy" decoding="async" className="block w-full h-auto" /></section>
@@ -82,6 +80,7 @@ export default async function Home(props: {
         <section className="mt-12" data-campaign-gallery="schalk-crosby-individuais" aria-label="Campanhas individuais de camisetas básicas">
           <h3 className="text-xl md:text-2xl font-bold text-[#0A192F]">Monte seu trio de básicas</h3>
           <p className="mt-2 mb-5 text-sm text-gray-600">3 por R$ 149,90. Misture cores, tamanhos, marcas, masculinas e femininas. Deslize para ver todas as opções.</p>
+          <img src="/images/campanha-schalk-crosby-8990-20261026/06-montagem-cinco-modelos.png" alt="SCHALK + CROSBY: 3 camisetas básicas por R$ 149,90. Avulsa R$ 89,90. Combine cores, tamanhos e marcas, masculinas e femininas." width={1774} height={887} loading="lazy" decoding="async" className="mb-6 block w-full h-auto rounded-xl object-contain" />
           <div className="flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4">
             <a href={"/" + countryCode + "/products/moda-masculina-camiseta-basica"} className="block shrink-0 snap-start w-[82%] sm:w-[45%] lg:w-[31%] rounded-xl overflow-hidden border border-gray-100 bg-white"><img src="/images/campanha-schalk-crosby-20261024/01-basica-vinho-feed.jpg" alt="Básica vinho — 3 camisetas básicas por R$ 149,90" width={1080} height={1350} loading="lazy" decoding="async" className="block w-full h-auto object-contain" /></a>
             <a href={"/" + countryCode + "/products/moda-masculina-camiseta-basica"} className="block shrink-0 snap-start w-[82%] sm:w-[45%] lg:w-[31%] rounded-xl overflow-hidden border border-gray-100 bg-white"><img src="/images/campanha-schalk-crosby-20261024/02-basica-branca-feed.jpg" alt="Básica branca — 3 camisetas básicas por R$ 149,90" width={1080} height={1350} loading="lazy" decoding="async" className="block w-full h-auto object-contain" /></a>
