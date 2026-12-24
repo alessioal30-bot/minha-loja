@@ -88,8 +88,7 @@ export default function Footer() {
         <style>{`
           @keyframes am-partner-marquee { to { transform: translateX(-50%); } }
           .am-partner-track { animation: am-partner-marquee 36s linear infinite; }
-          .am-partner-pause:checked ~ .am-partner-viewport .am-partner-track { animation-play-state: paused; }
-          @media (prefers-reduced-motion: reduce) { .am-partner-track { animation: none; } }
+          section:has(.am-partner-pause:checked) .am-partner-track { animation-play-state: paused; }
         `}</style>
       </section>
       <div className="border-t border-white/10">
