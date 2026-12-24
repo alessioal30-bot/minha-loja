@@ -107,6 +107,13 @@ export default async function Nav() {
             <div className="hidden sm:flex items-center gap-x-6 h-full">
               <LocalizedClientLink
                 className="hover:text-neutral-300 transition-colors"
+                href="/contato"
+                data-testid="nav-contact-link"
+              >
+                Contato
+              </LocalizedClientLink>
+              <LocalizedClientLink
+                className="hover:text-neutral-300 transition-colors"
                 href="/account"
                 data-testid="nav-account-link"
               >

@@ -17,9 +17,15 @@ export default function Footer() {
             <LocalizedClientLink href="/store" className="hover:text-amber-400 transition">
               Produtos
             </LocalizedClientLink>
-            <LocalizedClientLink href="/account" className="hover:text-amber-400 transition">
+            <LocalizedClientLink href="/contato" className="hover:text-amber-400 transition">
               Contato
             </LocalizedClientLink>
+            <a href="https://wa.me/558496130844" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition">
+              WhatsApp 0844
+            </a>
+            <a href="https://wa.me/5584998388771" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition">
+              WhatsApp 8771
+            </a>
             <LocalizedClientLink href="/privacy-policy" className="hover:text-amber-400 transition">
               Políticas
             </LocalizedClientLink>
