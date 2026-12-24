@@ -1,82 +1,81 @@
 import { Metadata } from "next"
 
-import FeaturedProducts from "@modules/home/components/featured-products"
-import Hero from "@modules/home/components/hero"
-import { listCollections } from "@lib/data/collections"
-import { getRegion } from "@lib/data/regions"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
-  title: "Sua Loja | Azul Collection",
-  description: "Explore nossa coleção exclusiva com elegância e sofisticação.",
+  title: "AM Suplementos e Vestuário",
+  description: "Moda, suplementos e beleza com atendimento pelo WhatsApp.",
 }
 
-export default async function Home(props: {
-  params: Promise<{ countryCode: string }>
-}) {
-  const params = await props.params
-  const { countryCode } = params
-
-  const region = await getRegion(countryCode)
-  const { collections } = await listCollections({
-    fields: "id, handle, title",
-  })
-
-  if (!collections || !region) {
-    return null
-  }
-
+export default async function Home() {
   return (
-    <>
-      <section className="relative w-full h-[550px] flex items-center justify-start bg-[#0A192F] text-white overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img
-            src="/images/banner-dia-dos-pais.jpg"
-            alt="Especial"
-            className="w-full h-full object-cover opacity-40"
-          />
-        </div>
-        <div className="relative z-10 max-w-2xl px-6 md:px-16">
-          <span className="text-[#BFDBFE] font-medium tracking-widest text-xs uppercase mb-3 block">
-            Coleção Exclusiva
-          </span>
-          <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-4">
-            Elegância em Tons de Azul
-          </h1>
-          <p className="text-base md:text-lg text-neutral-200 mb-8 leading-relaxed">
-            Descubra peças selecionadas que unem sofisticação, conforto e um design atemporal.
-          </p>
-          <a
-            href={"/" + countryCode + "/store"}
-            className="inline-block bg-[#1D4ED8] text-white font-medium py-3 px-8 rounded-md hover:bg-blue-700 transition-colors duration-200 shadow-lg"
-          >
-            Explorar Coleção
+    <main className="bg-white">
+      <section className="bg-[#111a30] text-white">
+        <div className="mx-auto flex min-h-[76px] max-w-7xl flex-wrap items-center justify-center gap-4 px-4 py-3 sm:gap-6 md:px-8">
+          <a href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20quero%20fazer%20um%20or%C3%A7amento%20no%20atacado" className="rounded-full bg-white px-6 py-3 text-sm font-medium text-[#111a30] hover:bg-slate-100">
+            Orçamento no atacado
           </a>
+          <span className="text-center text-xl font-bold tracking-wide sm:text-2xl">SHOPPING JUCURUTU</span>
+          <LocalizedClientLink href="/store" className="rounded-full bg-[#ffd34d] px-6 py-3 text-sm font-bold text-[#111a30] hover:bg-amber-300">
+            3 por R$ 150,00
+          </LocalizedClientLink>
         </div>
       </section>
 
-      <div className="py-16 max-w-7xl mx-auto px-6 md:px-8 bg-white">
-        <div className="flex justify-between items-center mb-8">
-          <h2 className="text-2xl md:text-3xl font-bold tracking-tight text-[#0A192F]">
-            Destaques da Semana
-          </h2>
+      <a href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20vi%20a%20oferta%20de%20Natal%20no%20site" className="block bg-[#111a30]" aria-label="Peça pelo WhatsApp: 10% de desconto, cartão em até 18 vezes e frete grátis">
+        <img
+          src="/images/banner-natal-2026.webp"
+          alt="Neste Natal, presenteie com estilo. Faça seu pedido pelo WhatsApp. 10% de desconto, cartão em até 18 vezes e frete grátis."
+          className="block h-auto w-full"
+          fetchPriority="high"
+        />
+      </a>
+
+      <a
+        href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20Maria%20Rica%20e%20Jo%C3%A3o%20Rico"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="relative block overflow-hidden bg-[#870d3d]"
+        aria-label="Maria Rica e João Rico: fale com a AM pelo WhatsApp +55 84 99838-8771"
+      >
+        <img
+          src="/images/banner-maria-rica-whatsapp.webp"
+          alt="Maria Rica Lingerie e João Rico: 10% de desconto, cartão em até 18 vezes e frete grátis"
+          className="block h-auto w-full"
+          loading="lazy"
+          decoding="async"
+        />
+        <span className="absolute bottom-[3%] left-[30%] flex h-[13%] w-[43%] items-center justify-center rounded-full bg-[#870d3d] px-1 text-[clamp(10px,2.25vw,30px)] font-bold text-white sm:bottom-[4%]">
+          WhatsApp +55 84 99838-8771
+        </span>
+      </a>
+
+      <section aria-label="Banners de categorias" className="bg-white">
+        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 md:px-8">
+          <LocalizedClientLink href="/categories/nutricao-alimentar" className="block overflow-hidden rounded-xl">
+            <img src="/images/banner-nutricao-alimentar.webp" alt="Nutrição alimentar: suplementos, vitaminas e bem-estar" className="block h-auto w-full" loading="lazy" decoding="async" />
+          </LocalizedClientLink>
           <a
-            href={"/" + countryCode + "/store"}
-            className="text-sm font-medium text-[#1D4ED8] hover:text-blue-900 transition-colors"
+            href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20quero%20fazer%20um%20pedido%20de%20polpas%20de%20frutas%203%20Altos"
+            className="block overflow-hidden rounded-xl"
+            aria-label="3 Altos Polpas de Frutas: peça pelo WhatsApp"
           >
-            Ver todos &rarr;
+            <img
+              src="/images/banner-3altos-contato.png"
+              alt="3 Altos Polpas de Frutas. Contato: Alessio Medeiros, Jucurutu, RN. WhatsApp +55 84 99838-8771."
+              className="block h-auto w-full"
+              loading="lazy"
+              decoding="async"
+            />
           </a>
+          <LocalizedClientLink href="/categories/cosmeticos" className="block overflow-hidden rounded-xl">
+            <img src="/images/banner-mary-kay.webp" alt="Mary Kay: cosméticos e beleza" className="block h-auto w-full" loading="lazy" decoding="async" />
+          </LocalizedClientLink>
+          <LocalizedClientLink href="/categories/ecossistema-moda" className="block overflow-hidden rounded-xl">
+            <img src="/images/banner-moda.webp" alt="Moda masculina e feminina: explore a coleção" className="block h-auto w-full" loading="lazy" decoding="async" />
+          </LocalizedClientLink>
         </div>
-
-        <div className="flex overflow-x-auto gap-x-6 pb-6 pt-2 no-scrollbar snap-x snap-mandatory">
-          <div className="w-full">
-            <ul className="flex gap-x-6">
-              <FeaturedProducts collections={collections} region={region} />
-            </ul>
-          </div>
-        </div>
-      </div>
-
-      <Hero />
-    </>
+      </section>
+    </main>
   )
 }
