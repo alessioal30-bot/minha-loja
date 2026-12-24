@@ -10,7 +10,7 @@ const items = [
   ["Nutrição Alimentar", "/categories/nutricao-alimentar"],
   ["Ecossistema Moda", "/categories/ecossistema-moda"],
   ["Acessórios", "/categories/ecossistema-moda"],
-  ["Moda Íntima", "/categories/ecossistema-moda"],
+  ["Moda Íntima", "/moda-intima"],
   ["Atacado e empresas", "/store"],
   ["Contato", "/contato"],
   ["Minha conta", "/account"],

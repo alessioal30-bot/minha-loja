@@ -26,7 +26,7 @@ export default function Nav() {
             <LocalizedClientLink className={navLink} href="/categories/nutricao-alimentar">Nutrição Alimentar</LocalizedClientLink>
             <LocalizedClientLink className={navLink} href="/categories/ecossistema-moda">Ecossistema Moda</LocalizedClientLink>
             <LocalizedClientLink className={navLink} href="/categories/ecossistema-moda">Acessórios</LocalizedClientLink>
-            <LocalizedClientLink className={navLink} href="/categories/ecossistema-moda">Moda Íntima</LocalizedClientLink>
+            <LocalizedClientLink className={navLink} href="/moda-intima">Moda Íntima</LocalizedClientLink>
           </div>
 
           <div className="flex shrink-0 items-center gap-3 sm:gap-5">
