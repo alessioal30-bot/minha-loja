@@ -1,7 +1,7 @@
 import { Metadata } from "next"
 
 import ImageCarousel from "@modules/home/components/image-carousel"
-import ImageCarousel from "@modules/home/components/image-carousel"`r`nimport LocalizedClientLink from "@modules/common/components/localized-client-link"
+import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
   title: "AM Suplementos e Vestuário",
@@ -52,7 +52,8 @@ export default async function Home() {
       </a>
 
       <ImageCarousel />
-      <ImageCarousel />`r`n      <section aria-label="Banners de categorias" className="bg-white">
+      <ImageCarousel />
+      <section aria-label="Banners de categorias" className="bg-white">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 md:px-8">
           <LocalizedClientLink href="/categories/nutricao-alimentar" className="block overflow-hidden rounded-xl">
             <img src="/images/banner-nutricao-alimentar.webp" alt="Nutrição alimentar: suplementos, vitaminas e bem-estar" className="block h-auto w-full" loading="lazy" decoding="async" />
