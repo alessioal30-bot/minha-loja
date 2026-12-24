@@ -60,10 +60,10 @@ export default function Footer() {
       <section className="content-container mx-auto px-4 pb-6 md:px-8" aria-labelledby="footer-partners">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <h2 id="footer-partners" className="text-xs font-semibold uppercase tracking-wider text-slate-300">Nossos parceiros</h2>
-          <label className="cursor-pointer text-xs text-slate-400">
-            <input type="checkbox" className="am-partner-pause mr-2 accent-white" />
-            Pausar carrossel
-          </label>
+          <div className="flex items-center gap-2 text-xs text-slate-400">
+            <input id="am-partner-pause" type="checkbox" className="am-partner-pause accent-white" />
+            <label htmlFor="am-partner-pause" className="cursor-pointer">Pausar carrossel</label>
+          </div>
         </div>
         <div className="am-partner-viewport overflow-hidden">
           <div className="am-partner-track flex w-max items-center gap-3">
@@ -89,7 +89,7 @@ export default function Footer() {
           @keyframes am-partner-marquee { to { transform: translateX(-50%); } }
           .am-partner-track { animation: am-partner-marquee 36s linear infinite; }
           .am-partner-pause:checked ~ .am-partner-viewport .am-partner-track { animation-play-state: paused; }
-          @media (prefers-reduced-motion: reduce) { .am-partner-track { animation: none; } }
+          
         `}</style>
       </section>
       <div className="border-t border-white/10">
