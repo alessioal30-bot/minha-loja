@@ -54,6 +54,42 @@ export default async function Home() {
 
       <CategoryHighlights />
 
+      <section aria-label="Campanha Mary Kay" className="w-full bg-white">
+        <a href="https://wa.me/558499893205?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20Mary%20Kay">
+          <img
+            src="/images/banner-mary-kay.webp"
+            alt="Mary Kay: conheça os produtos de beleza e fale com a consultora pelo WhatsApp."
+            className="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      </section>
+
+      <section aria-label="Campanha de nutrição alimentar" className="w-full bg-white">
+        <a href="/categories/nutricao-alimentar">
+          <img
+            src="/images/banner-nutricao-alimentar.webp"
+            alt="Nutrição alimentar: suplementos e produtos para saúde, energia e bem-estar."
+            className="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      </section>
+
+      <section aria-label="Campanha de moda" className="w-full bg-white">
+        <a href="/categories/ecossistema-moda">
+          <img
+            src="/images/banner-moda.webp"
+            alt="Moda masculina e feminina: elegância, conforto e estilo."
+            className="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+      </section>
+
       <ImageCarousel />
     </main>
   )
