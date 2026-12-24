@@ -44,7 +44,8 @@ export default function Footer() {
             Instagram @alessiomsuplementos
           </a>
           <p className="mt-6 text-xs leading-5 text-slate-400">
-            AM Suplementos e Vestuário · Jucurutu, RN
+            AM Suplementos e Vestuário · Jucurutu, RN<br />
+            CNPJ: 57.266.092/0001-73
           </p>
           <nav className="mt-5 flex flex-col gap-3" aria-label="Informações legais">
             <LocalizedClientLink href="/privacy-policy" className={linkClass}>
