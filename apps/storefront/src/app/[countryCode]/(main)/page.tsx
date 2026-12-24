@@ -90,6 +90,23 @@ export default async function Home() {
         </a>
       </section>
 
+      <section aria-label="Missis Moda — moda íntima" className="w-full bg-white">
+        <a href="/categories/ecossistema-moda/moda-intima">
+          <img
+            src="/images/banner-missis-moda.png"
+            alt="Missis Moda: conforto que acompanha você. Moda íntima."
+            className="block h-auto w-full"
+            loading="lazy"
+            decoding="async"
+          />
+        </a>
+        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 bg-[#9f3040] px-4 py-3 text-sm font-medium text-white">
+          <span>Fale com a Missis Moda:</span>
+          <a href="https://wa.me/5584998388771" className="underline underline-offset-2">WhatsApp +55 84 99838-8771</a>
+          <a href="https://wa.me/558496130844" className="underline underline-offset-2">WhatsApp +55 84 9613-0844</a>
+        </div>
+      </section>
+
       <ImageCarousel />
     </main>
   )
