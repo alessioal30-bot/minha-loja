@@ -52,7 +52,6 @@ export default async function Home() {
       </a>
 
       <ImageCarousel />
-      <ImageCarousel />
       <section aria-label="Banners de categorias" className="bg-white">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 md:px-8">
           <LocalizedClientLink href="/categories/nutricao-alimentar" className="block overflow-hidden rounded-xl">
@@ -60,13 +59,13 @@ export default async function Home() {
           </LocalizedClientLink>
           <a
             href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20quero%20fazer%20um%20pedido%20de%20polpas%20de%20frutas%203%20Altos"
-            className="block overflow-hidden rounded-xl"
+            className="block rounded-xl"
             aria-label="3 Altos Polpas de Frutas: peça pelo WhatsApp"
           >
             <img
               src="/images/banner-3altos-contato.png"
               alt="3 Altos Polpas de Frutas. Contato: Alessio Medeiros, Jucurutu, RN. WhatsApp +55 84 99838-8771."
-              className="block h-auto w-full"
+              className="block !h-auto !max-h-none w-full object-contain"
               loading="lazy"
               decoding="async"
             />

@@ -1,36 +1,56 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
+const linkClass = "text-sm text-slate-300 transition hover:text-white"
+
 export default function Footer() {
   return (
-    <footer className="border-t border-ui-border-base w-full bg-slate-900 text-white">
-      <div className="content-container flex flex-col w-full py-10">
-        <div className="flex flex-col gap-y-6 xsmall:flex-row items-center justify-between">
-          <LocalizedClientLink
-            href="/"
-            className="flex items-center gap-x-3 txt-compact-xlarge-plus uppercase font-bold text-white"
-          >
-            <img src="/logo.png" alt="AM Logo" className="h-8 w-auto object-contain bg-white/10 p-1 rounded" />
-            <span>AM Suplementos e Vestuário</span>
+    <footer className="mt-12 w-full border-t border-slate-700 bg-[#111a30] text-white">
+      <div className="content-container mx-auto grid w-full gap-10 px-4 py-12 sm:grid-cols-2 lg:grid-cols-4 md:px-8">
+        <div className="sm:col-span-2 lg:col-span-1">
+          <LocalizedClientLink href="/" className="inline-flex items-center gap-3">
+            <img src="/logo.webp" alt="AM Suplementos e Vestuário" width={56} height={56} className="h-14 w-14 rounded bg-white p-1 object-contain" />
+            <span className="max-w-48 text-base font-bold uppercase tracking-wide">AM Suplementos e Vestuário</span>
           </LocalizedClientLink>
-
-          <div className="flex items-center gap-x-8 text-small-regular text-slate-300">
-            <LocalizedClientLink href="/store" className="hover:text-amber-400 transition">
-              Produtos
-            </LocalizedClientLink>
-            <LocalizedClientLink href="/contato" className="hover:text-amber-400 transition">
-              Contato
-            </LocalizedClientLink>
-            <a href="https://wa.me/558496130844" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition">
-              WhatsApp 0844
-            </a>
-            <a href="https://wa.me/5584998388771" target="_blank" rel="noopener noreferrer" className="hover:text-amber-400 transition">
-              WhatsApp 8771
-            </a>
-            <LocalizedClientLink href="/privacy-policy" className="hover:text-amber-400 transition">
-              Políticas
-            </LocalizedClientLink>
-          </div>
+          <p className="mt-4 max-w-sm text-sm leading-6 text-slate-300">
+            Moda, beleza e nutrição alimentar com atendimento em Jucurutu e região.
+          </p>
         </div>
+
+        <nav aria-label="Links da loja">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider">Navegue</h2>
+          <ul className="flex flex-col gap-3">
+            <li><LocalizedClientLink href="/store" className={linkClass}>Todos os produtos</LocalizedClientLink></li>
+            <li><LocalizedClientLink href="/store/farmaceuticos" className={linkClass}>Farmacêuticos</LocalizedClientLink></li>
+            <li><LocalizedClientLink href="/store/cosmeticos" className={linkClass}>Cosméticos</LocalizedClientLink></li>
+            <li><LocalizedClientLink href="/categories/nutricao-alimentar" className={linkClass}>Nutrição Alimentar</LocalizedClientLink></li>
+            <li><LocalizedClientLink href="/categories/ecossistema-moda" className={linkClass}>Ecossistema Moda</LocalizedClientLink></li>
+          </ul>
+        </nav>
+
+        <nav aria-label="Atendimento">
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider">Atendimento</h2>
+          <ul className="flex flex-col gap-3">
+            <li><LocalizedClientLink href="/contato" className={linkClass}>Fale conosco</LocalizedClientLink></li>
+            <li><a href="https://wa.me/5584998388771" target="_blank" rel="noopener noreferrer" className={linkClass}>WhatsApp: +55 84 99838-8771</a></li>
+            <li><a href="https://wa.me/558496130844" target="_blank" rel="noopener noreferrer" className={linkClass}>WhatsApp: +55 84 9613-0844</a></li>
+            <li><LocalizedClientLink href="/account" className={linkClass}>Minha conta</LocalizedClientLink></li>
+          </ul>
+        </nav>
+
+        <div>
+          <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider">Acompanhe</h2>
+          <a href="https://www.instagram.com/alessiomsuplementos/" target="_blank" rel="noopener noreferrer" className={linkClass}>
+            Instagram @alessiomsuplementos
+          </a>
+          <p className="mt-6 text-xs leading-5 text-slate-400">
+            AM Suplementos e Vestuário · Jucurutu, RN
+          </p>
+        </div>
+      </div>
+      <div className="border-t border-white/10">
+        <p className="content-container mx-auto px-4 py-4 text-xs text-slate-400 md:px-8">
+          © AM Suplementos e Vestuário. Todos os direitos reservados.
+        </p>
       </div>
     </footer>
   )
