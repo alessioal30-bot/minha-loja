@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import ImageCarousel from "@modules/home/components/image-carousel"
+import ImageCarousel from "@modules/home/components/image-carousel"`r`nimport LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
   title: "AM Suplementos e Vestuário",
@@ -50,9 +51,10 @@ export default async function Home() {
         </span>
       </a>
 
-      <section aria-label="Banners de categorias" className="bg-white">
+      <ImageCarousel />
+      <ImageCarousel />`r`n      <section aria-label="Banners de categorias" className="bg-white">
         <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 md:px-8">
-          <LocalizedClientLink href="/store?category=nutricao-alimentar" className="block overflow-hidden rounded-xl">
+          <LocalizedClientLink href="/categories/nutricao-alimentar" className="block overflow-hidden rounded-xl">
             <img src="/images/banner-nutricao-alimentar.webp" alt="Nutrição alimentar: suplementos, vitaminas e bem-estar" className="block h-auto w-full" loading="lazy" decoding="async" />
           </LocalizedClientLink>
           <a
@@ -68,10 +70,10 @@ export default async function Home() {
               decoding="async"
             />
           </a>
-          <LocalizedClientLink href="/store?category=cosmeticos" className="block overflow-hidden rounded-xl">
+          <LocalizedClientLink href="/categories/cosmeticos" className="block overflow-hidden rounded-xl">
             <img src="/images/banner-mary-kay.webp" alt="Mary Kay: cosméticos e beleza" className="block h-auto w-full" loading="lazy" decoding="async" />
           </LocalizedClientLink>
-          <LocalizedClientLink href="/store?category=ecossistema-moda" className="block overflow-hidden rounded-xl">
+          <LocalizedClientLink href="/categories/ecossistema-moda" className="block overflow-hidden rounded-xl">
             <img src="/images/banner-moda.webp" alt="Moda masculina e feminina: explore a coleção" className="block h-auto w-full" loading="lazy" decoding="async" />
           </LocalizedClientLink>
         </div>
