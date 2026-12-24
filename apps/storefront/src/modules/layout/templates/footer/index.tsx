@@ -23,6 +23,7 @@ export default function Footer() {
             <li><LocalizedClientLink href="/store/farmaceuticos" className={linkClass}>Farmacêuticos</LocalizedClientLink></li>
             <li><LocalizedClientLink href="/store/cosmeticos" className={linkClass}>Cosméticos</LocalizedClientLink></li>
             <li><LocalizedClientLink href="/categories/nutricao-alimentar" className={linkClass}>Nutrição Alimentar</LocalizedClientLink></li>
+            <li><LocalizedClientLink href="/moda-intima" className={linkClass}>Moda Íntima por Marca</LocalizedClientLink></li>
             <li><LocalizedClientLink href="/categories/ecossistema-moda" className={linkClass}>Ecossistema Moda</LocalizedClientLink></li>
           </ul>
         </nav>
