@@ -9,7 +9,7 @@ export default function Nav() {
     <div className="sticky top-0 z-50 bg-white">
       <header className="border-b border-slate-200 bg-white text-slate-900">
         <nav className="content-container flex min-h-[64px] items-center justify-between gap-5 px-4 text-sm md:px-6">
-          <div className="flex items-center gap-3 lg:hidden">
+          <div className="flex items-center gap-3 xl:hidden">
             <SideMenu />
             <LocalizedClientLink href="/" aria-label="AM Suplementos e Vestuário">
               <img src="/logo.webp" alt="AM" width={48} height={48} className="h-12 w-12 object-contain" />
@@ -25,8 +25,8 @@ export default function Nav() {
             <LocalizedClientLink className={navLink} href="/store/cosmeticos">Cosméticos</LocalizedClientLink>
             <LocalizedClientLink className={navLink} href="/categories/nutricao-alimentar">Nutrição Alimentar</LocalizedClientLink>
             <LocalizedClientLink className={navLink} href="/categories/ecossistema-moda">Ecossistema Moda</LocalizedClientLink>
-            <LocalizedClientLink className={navLink} href="/categories/ecossistema-moda/acessorios">Acessórios</LocalizedClientLink>
-            <LocalizedClientLink className={navLink} href="/categories/ecossistema-moda/moda-intima">Moda Íntima</LocalizedClientLink>
+            <LocalizedClientLink className={navLink} href="/categories/ecossistema-moda">Acessórios</LocalizedClientLink>
+            <LocalizedClientLink className={navLink} href="/categories/ecossistema-moda">Moda Íntima</LocalizedClientLink>
           </div>
 
           <div className="flex shrink-0 items-center gap-3 sm:gap-5">
