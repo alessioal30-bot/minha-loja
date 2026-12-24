@@ -46,6 +46,14 @@ export default function Footer() {
           <p className="mt-6 text-xs leading-5 text-slate-400">
             AM Suplementos e Vestuário · Jucurutu, RN
           </p>
+          <nav className="mt-5 flex flex-col gap-3" aria-label="Informações legais">
+            <LocalizedClientLink href="/privacy-policy" className={linkClass}>
+              Política de privacidade
+            </LocalizedClientLink>
+            <LocalizedClientLink href="/terms-of-service" className={linkClass}>
+              Termos de serviço
+            </LocalizedClientLink>
+          </nav>
         </div>
       </div>
       <div className="border-t border-white/10">

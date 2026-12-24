@@ -1,6 +1,7 @@
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 import CartButton from "@modules/layout/components/cart-button"
 import SideMenu from "@modules/layout/components/side-menu"
+import { Suspense } from "react"
 
 const navLink = "whitespace-nowrap text-[13px] text-slate-800 transition hover:text-blue-700"
 
@@ -34,7 +35,9 @@ export default function Nav() {
               Cotação p/ empresa ou Atacado
             </LocalizedClientLink>
             <LocalizedClientLink className="hidden whitespace-nowrap text-[13px] text-slate-800 hover:text-blue-700 sm:inline-flex" href="/account">Conta</LocalizedClientLink>
-            <CartButton />
+            <Suspense fallback={<LocalizedClientLink className="whitespace-nowrap text-[13px] text-slate-800" href="/cart">Cart (0)</LocalizedClientLink>}>
+              <CartButton />
+            </Suspense>
           </div>
         </nav>
       </header>
