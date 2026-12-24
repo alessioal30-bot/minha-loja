@@ -57,6 +57,41 @@ export default function Footer() {
           </nav>
         </div>
       </div>
+      <section className="content-container mx-auto px-4 pb-6 md:px-8" aria-labelledby="footer-partners">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+          <h2 id="footer-partners" className="text-xs font-semibold uppercase tracking-wider text-slate-300">Nossos parceiros</h2>
+          <label className="cursor-pointer text-xs text-slate-400">
+            <input type="checkbox" className="am-partner-pause mr-2 accent-white" />
+            Pausar carrossel
+          </label>
+        </div>
+        <div className="am-partner-viewport overflow-hidden">
+          <div className="am-partner-track flex w-max items-center gap-3">
+            {[0, 1].map((copy) => (
+              <div key={copy} className="flex shrink-0 items-center gap-3 pr-3" aria-hidden={copy === 1}>
+                {[
+                  ["crosby.jpg", "Crosby"],
+                  ["mapada-mina.jpg", "Mapa da Mina"],
+                  ["mary-kay.jpg", "Mary Kay"],
+                  ["par-perfeito.jpg", "Par Perfeito"],
+                  ["portal-do-vale.jpg", "Portal do Vale"],
+                  ["schalk-jucurutu.jpg", "Schalk Jucurutu"],
+                ].map(([file, partner]) => (
+                  <div key={file} className="flex h-16 w-32 shrink-0 items-center justify-center rounded border border-slate-700 bg-white px-3 py-2">
+                    <img src={`/images/patrocinadores/${file}`} alt={partner} loading="lazy" decoding="async" className="max-h-full max-w-full object-contain" />
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
+        </div>
+        <style>{`
+          @keyframes am-partner-marquee { to { transform: translateX(-50%); } }
+          .am-partner-track { animation: am-partner-marquee 36s linear infinite; }
+          .am-partner-pause:checked ~ .am-partner-viewport .am-partner-track { animation-play-state: paused; }
+          @media (prefers-reduced-motion: reduce) { .am-partner-track { animation: none; } }
+        `}</style>
+      </section>
       <div className="border-t border-white/10">
         <p className="content-container mx-auto px-4 py-4 text-xs text-slate-400 md:px-8">
           © AM Suplementos e Vestuário. Todos os direitos reservados.
