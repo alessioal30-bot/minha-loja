@@ -1,6 +1,7 @@
 import { Metadata } from "next"
 
 import ImageCarousel from "@modules/home/components/image-carousel"
+import CategoryHighlights from "@modules/home/components/category-highlights"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 export const metadata: Metadata = {
@@ -51,33 +52,9 @@ export default async function Home() {
         </span>
       </a>
 
+      <CategoryHighlights />
+
       <ImageCarousel />
-      <section aria-label="Banners de categorias" className="bg-white">
-        <div className="mx-auto grid max-w-7xl gap-6 px-4 py-10 md:px-8">
-          <LocalizedClientLink href="/categories/nutricao-alimentar" className="block overflow-hidden rounded-xl">
-            <img src="/images/banner-nutricao-alimentar.webp" alt="Nutrição alimentar: suplementos, vitaminas e bem-estar" className="block h-auto w-full" loading="lazy" decoding="async" />
-          </LocalizedClientLink>
-          <a
-            href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20quero%20fazer%20um%20pedido%20de%20polpas%20de%20frutas%203%20Altos"
-            className="block rounded-xl"
-            aria-label="3 Altos Polpas de Frutas: peça pelo WhatsApp"
-          >
-            <img
-              src="/images/banner-3altos-contato.png"
-              alt="3 Altos Polpas de Frutas. Contato: Alessio Medeiros, Jucurutu, RN. WhatsApp +55 84 99838-8771."
-              className="block !h-auto !max-h-none w-full object-contain"
-              loading="lazy"
-              decoding="async"
-            />
-          </a>
-          <LocalizedClientLink href="/categories/cosmeticos" className="block overflow-hidden rounded-xl">
-            <img src="/images/banner-mary-kay.webp" alt="Mary Kay: cosméticos e beleza" className="block h-auto w-full" loading="lazy" decoding="async" />
-          </LocalizedClientLink>
-          <LocalizedClientLink href="/categories/ecossistema-moda" className="block overflow-hidden rounded-xl">
-            <img src="/images/banner-moda.webp" alt="Moda masculina e feminina: explore a coleção" className="block h-auto w-full" loading="lazy" decoding="async" />
-          </LocalizedClientLink>
-        </div>
-      </section>
     </main>
   )
 }
