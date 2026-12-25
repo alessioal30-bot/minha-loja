@@ -21,11 +21,11 @@ const Register = ({ setCurrentView }: Props) => {
       data-testid="register-page"
     >
       <h1 className="text-large-semi uppercase mb-6">
-        Become a Medusa Store Member
+        Crie sua conta na APCM Comércio
       </h1>
       <p className="text-center text-base-regular text-ui-fg-base mb-4">
-        Create your Medusa Store Member profile, and get access to an enhanced
-        shopping experience.
+        Crie seu perfil na APCM Comércio e tenha acesso a uma experiência
+        de compra completa e personalizada.
       </p>
       {message?.state === "verification_required" && (
         <div
@@ -81,7 +81,7 @@ const Register = ({ setCurrentView }: Props) => {
           data-testid="register-error"
         />
         <span className="text-center text-ui-fg-base text-small-regular mt-6">
-          By creating an account, you agree to Medusa Store&apos;s{" "}
+          Ao criar uma conta, você concorda com a{" "}
           <LocalizedClientLink
             href="/content/privacy-policy"
             className="underline"

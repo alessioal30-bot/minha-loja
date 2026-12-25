@@ -20,37 +20,7 @@ type Props = {
 }
 
 export async function generateStaticParams() {
-  try {
-    const product_categories = await listCategories()
-
-    if (!product_categories) {
-      return []
-    }
-
-    const countryCodes = await listRegions().then((regions: StoreRegion[]) =>
-      regions?.map((r) => r.countries?.map((c) => c.iso_2)).flat()
-    )
-
-    const categoryHandles = product_categories.map(
-      (category: HttpTypes.StoreProductCategory) => category.handle
-    )
-
-    return (
-      countryCodes
-        ?.map((countryCode: string | undefined) =>
-          categoryHandles.map((handle: string) => ({
-            countryCode,
-            category: [handle],
-          }))
-        )
-        .flat() ?? []
-    )
-  } catch {
-    console.warn(
-      "Skipping category pre-rendering because the Medusa backend is unavailable during build."
-    )
-    return []
-  }
+  return []
 }
 
 export const dynamicParams = true
@@ -64,12 +34,12 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
       notFound()
     }
 
-    const title = productCategory.name + " | Medusa Store"
+    const title = productCategory.name + " | APCM Comércio"
 
     const description = productCategory.description ?? `${title} category.`
 
     return {
-      title: `${title} | Medusa Store`,
+      title: `${title} | APCM Comércio`,
       description,
       alternates: {
         canonical: `${params.category.join("/")}`,
