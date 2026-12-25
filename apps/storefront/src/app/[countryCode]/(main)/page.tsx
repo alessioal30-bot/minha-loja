@@ -24,10 +24,10 @@ export default async function Home() {
         </div>
       </section>
 
-      <a href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20vi%20a%20oferta%20de%20Natal%20no%20site" className="block bg-[#111a30]" aria-label="Peça pelo WhatsApp: 10% de desconto, cartão em até 18 vezes e frete grátis">
+      <a href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20quero%20conhecer%20as%20polpas%20de%20frutas%203%20Altos" target="_blank" rel="noopener noreferrer" className="block bg-[#fff9ef]" aria-label="3 Altos Polpas de Frutas. Jucurutu, RN. WhatsApp +55 84 99838-8771">
         <img
-          src="/images/banner-natal-2026.webp"
-          alt="Neste Natal, presenteie com estilo. Faça seu pedido pelo WhatsApp. 10% de desconto, cartão em até 18 vezes e frete grátis."
+          src="/images/banner-3-altos.webp"
+          alt="3 Altos Polpas de Frutas. Contato Alessio Medeiros, Jucurutu - RN. WhatsApp +55 84 99838-8771."
           className="block h-auto w-full"
           fetchPriority="high"
         />
@@ -71,18 +71,6 @@ export default async function Home() {
           <img
             src="/images/banner-nutricao-alimentar.webp"
             alt="Nutrição alimentar: suplementos e produtos para saúde, energia e bem-estar."
-            className="block h-auto w-full"
-            loading="lazy"
-            decoding="async"
-          />
-        </a>
-      </section>
-
-      <section aria-label="Campanha de moda" className="w-full bg-white">
-        <a href="/categories/ecossistema-moda">
-          <img
-            src="/images/banner-moda.webp"
-            alt="Moda masculina e feminina: elegância, conforto e estilo."
             className="block h-auto w-full"
             loading="lazy"
             decoding="async"
