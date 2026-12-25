@@ -4,7 +4,7 @@ import { HttpTypes } from "@medusajs/types"
 import { clx } from "@modules/common/components/ui"
 
 type LineItemPriceProps = {
-  item: HttpTypes.StoreCartLineItem | HttpTypes.StoreOrderLineItem
+  item?: HttpTypes.StoreCartLineItem | HttpTypes.StoreOrderLineItem | null
   style?: "default" | "tight"
   currencyCode: string
 }
@@ -14,6 +14,10 @@ const LineItemPrice = ({
   style = "default",
   currencyCode,
 }: LineItemPriceProps) => {
+  if (!item) {
+    return null
+  }
+
   const { total, original_total } = item
   const originalPrice = original_total ?? 0
   const currentPrice = total ?? 0
