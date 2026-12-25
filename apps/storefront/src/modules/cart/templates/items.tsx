@@ -10,7 +10,10 @@ type ItemsTemplateProps = {
 }
 
 const ItemsTemplate = ({ cart }: ItemsTemplateProps) => {
-  const items = cart?.items
+  // Keep malformed cart lines out of the renderer.
+  const items = (cart?.items ?? []).filter(
+    (item): item is NonNullable<typeof item> => Boolean(item && item.id)
+  )
   return (
     <div>
       <div className="pb-3 flex items-center">
@@ -40,7 +43,7 @@ const ItemsTemplate = ({ cart }: ItemsTemplateProps) => {
                   return (
                     <Item
                       key={item.id}
-                      item={item.name}
+                      item={item}
                       currencyCode={cart?.currency_code}
                     />
                   )
