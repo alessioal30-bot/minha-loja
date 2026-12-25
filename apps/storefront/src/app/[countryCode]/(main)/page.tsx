@@ -81,7 +81,7 @@ export default async function Home() {
       <section aria-label="Missis Moda — moda íntima" className="w-full bg-white">
         <a href="/categories/ecossistema-moda/moda-intima">
           <img
-            src="/images/banner-missis-moda.png"
+            src="/images/banner-missis-moda.webp"
             alt="Missis Moda: conforto que acompanha você. Moda íntima."
             className="block h-auto w-full"
             loading="lazy"

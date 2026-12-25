@@ -22,9 +22,39 @@ const images = [
 export default function ImageCarousel() {
   const trackRef = useRef<HTMLDivElement>(null)
   const [paused, setPaused] = useState(false)
+  const [inView, setInView] = useState(false)
+  const [pageVisible, setPageVisible] = useState(true)
+  const [reducedMotion, setReducedMotion] = useState(false)
 
   useEffect(() => {
-    if (paused) return
+    const track = trackRef.current
+    if (!track) return
+
+    const observer = new IntersectionObserver(
+      ([entry]) => setInView(entry.isIntersecting),
+      { rootMargin: "100px" }
+    )
+    observer.observe(track)
+
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
+    const updateMotionPreference = () => setReducedMotion(motionQuery.matches)
+    const updatePageVisibility = () =>
+      setPageVisible(document.visibilityState === "visible")
+
+    updateMotionPreference()
+    updatePageVisibility()
+    motionQuery.addEventListener("change", updateMotionPreference)
+    document.addEventListener("visibilitychange", updatePageVisibility)
+
+    return () => {
+      observer.disconnect()
+      motionQuery.removeEventListener("change", updateMotionPreference)
+      document.removeEventListener("visibilitychange", updatePageVisibility)
+    }
+  }, [])
+
+  useEffect(() => {
+    if (paused || !inView || !pageVisible || reducedMotion) return
 
     const interval = setInterval(() => {
       const track = trackRef.current
@@ -53,7 +83,7 @@ export default function ImageCarousel() {
     }, 3000)
 
     return () => clearInterval(interval)
-  }, [paused])
+  }, [paused, inView, pageVisible, reducedMotion])
 
   const move = (direction: "left" | "right") => {
     const track = trackRef.current
