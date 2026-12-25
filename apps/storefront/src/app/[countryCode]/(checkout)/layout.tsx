@@ -21,7 +21,7 @@ export default function CheckoutLayout({
               Voltar ao carrinho
             </span>
             <span className="mt-px block small:hidden txt-compact-plus text-ui-fg-subtle hover:text-ui-fg-base">
-              Back
+              Voltar
             </span>
           </LocalizedClientLink>
           <LocalizedClientLink
