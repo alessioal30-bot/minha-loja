@@ -48,4 +48,11 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
       }
     )
     .then(({ product_categories }) => product_categories[0])
+    .catch((error) => {
+      console.error("[storefront] getCategoryByHandle failed", {
+        handle,
+        message: error instanceof Error ? error.message : String(error),
+      })
+      throw error
+    })
 }
