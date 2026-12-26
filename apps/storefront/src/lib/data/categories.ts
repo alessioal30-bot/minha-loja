@@ -38,7 +38,9 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
       `/store/product-categories`,
       {
         query: {
-          fields: "*category_children, *products",
+          // Category listings are fetched separately and paginated by category ID.
+          // Avoid embedding every related product in this category response.
+          fields: "*category_children",
           handle,
         },
         next,
