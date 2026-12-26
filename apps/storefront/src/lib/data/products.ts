@@ -91,6 +91,15 @@ export const listProducts = async ({
         queryParams,
       }
     })
+    .catch((error) => {
+      console.error("[storefront] listProducts failed", {
+        countryCode,
+        regionId,
+        categoryIds: queryParams?.category_id,
+        message: error instanceof Error ? error.message : String(error),
+      })
+      throw error
+    })
 }
 
 /**
