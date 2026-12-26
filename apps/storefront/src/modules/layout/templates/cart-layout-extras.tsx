@@ -4,20 +4,31 @@ import CartMismatchBanner from "@modules/layout/components/cart-mismatch-banner"
 import FreeShippingPriceNudge from "@modules/shipping/components/free-shipping-price-nudge"
 
 export default async function CartLayoutExtras() {
-  const [customer, cart] = await Promise.all([retrieveCustomer(), retrieveCart()])
+  try {
+    const [customer, cart] = await Promise.all([retrieveCustomer(), retrieveCart()])
 
-  if (!cart) return null
+    if (!cart) return null
 
-  const { shipping_options } = await listCartOptions()
+    let shippingOptions = []
+    try {
+      const { shipping_options } = await listCartOptions()
+      shippingOptions = shipping_options
+    } catch (error) {
+      console.error("[storefront] Failed to load cart shipping options", error)
+    }
 
-  return (
-    <>
-      {customer && <CartMismatchBanner customer={customer} cart={cart} />}
-      <FreeShippingPriceNudge
-        variant="popup"
-        cart={cart}
-        shippingOptions={shipping_options}
-      />
-    </>
-  )
+    return (
+      <>
+        {customer && <CartMismatchBanner customer={customer} cart={cart} />}
+        <FreeShippingPriceNudge
+          variant="popup"
+          cart={cart}
+          shippingOptions={shippingOptions}
+        />
+      </>
+    )
+  } catch (error) {
+    console.error("[storefront] Failed to load optional cart layout extras", error)
+    return null
+  }
 }
