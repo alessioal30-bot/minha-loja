@@ -91,9 +91,18 @@ export const listProducts = async ({
         queryParams,
       }
     })
+    .catch((error) => {
+      console.error("[storefront] listProducts failed", {
+        countryCode,
+        regionId,
+        categoryIds: queryParams?.category_id,
+        message: error instanceof Error ? error.message : String(error),
+      })
+      throw error
+    })
 }
 
-/**
+`/**
  * This will fetch 100 products to the Next.js cache and sort them based on the sortBy parameter.
  * It will then return the paginated products based on the page and limit parameters.
  */
