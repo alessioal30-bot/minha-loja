@@ -7,34 +7,50 @@ type VariantWithPrice = HttpTypes.StoreProductVariant & {
     calculated_amount: number
     original_amount: number
     currency_code: string
-    calculated_price: {
-      price_list_type: string
-    }
+    calculated_price?: {
+      price_list_type?: string | null
+    } | null
   }
 }
 
-export const getPricesForVariant = (variant: VariantWithPrice) => {
-  if (!variant?.calculated_price?.calculated_amount) {
+export const getPricesForVariant = (variant?: VariantWithPrice | null) => {
+  const calculatedPrice = variant?.calculated_price
+
+  if (
+    !calculatedPrice ||
+    !Number.isFinite(calculatedPrice.calculated_amount) ||
+    !calculatedPrice.currency_code
+  ) {
     return null
   }
 
-  return {
-    calculated_price_number: variant.calculated_price.calculated_amount,
-    calculated_price: convertToLocale({
-      amount: variant.calculated_price.calculated_amount,
-      currency_code: variant.calculated_price.currency_code,
-    }),
-    original_price_number: variant.calculated_price.original_amount,
-    original_price: convertToLocale({
-      amount: variant.calculated_price.original_amount,
-      currency_code: variant.calculated_price.currency_code,
-    }),
-    currency_code: variant.calculated_price.currency_code,
-    price_type: variant.calculated_price.calculated_price.price_list_type,
-    percentage_diff: getPercentageDiff(
-      variant.calculated_price.original_amount,
-      variant.calculated_price.calculated_amount
-    ),
+  const calculatedAmount = calculatedPrice.calculated_amount
+  const originalAmount = Number.isFinite(calculatedPrice.original_amount)
+    ? calculatedPrice.original_amount
+    : calculatedAmount
+
+  try {
+    return {
+      calculated_price_number: calculatedAmount,
+      calculated_price: convertToLocale({
+        amount: calculatedAmount,
+        currency_code: calculatedPrice.currency_code,
+      }),
+      original_price_number: originalAmount,
+      original_price: convertToLocale({
+        amount: originalAmount,
+        currency_code: calculatedPrice.currency_code,
+      }),
+      currency_code: calculatedPrice.currency_code,
+      price_type: calculatedPrice.calculated_price?.price_list_type ?? "default",
+      percentage_diff:
+        originalAmount > 0
+          ? getPercentageDiff(originalAmount, calculatedAmount)
+          : "0",
+    }
+  } catch {
+    // A malformed price should hide the price, not break its product page.
+    return null
   }
 }
 
