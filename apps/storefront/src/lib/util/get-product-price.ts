@@ -65,13 +65,18 @@ export function getProductPrice({
     throw new Error("No product provided")
   }
 
-  const cheapestPrice = () => {
-    if (!product || !product.variants?.length) {
-      return null
-    }
+  const variants = (
+    Array.isArray(product.variants) ? product.variants : []
+  ).filter((variant): variant is VariantWithPrice => {
+    return !!variant && typeof variant === "object"
+  })
 
-    const cheapestVariant = (product.variants as VariantWithPrice[])
-      .filter((v) => !!v.calculated_price)
+  const cheapestPrice = () => {
+    const cheapestVariant = variants
+      .filter((variant) => {
+        const amount = variant.calculated_price?.calculated_amount
+        return Number.isFinite(amount)
+      })
       .sort((a, b) => {
         return (
           (a.calculated_price?.calculated_amount ?? 0) -
@@ -83,17 +88,13 @@ export function getProductPrice({
   }
 
   const variantPrice = () => {
-    if (!product || !variantId) {
+    if (!variantId) {
       return null
     }
 
-    const variant = product.variants?.find(
+    const variant = variants.find(
       (v) => v.id === variantId || v.sku === variantId
-    ) as VariantWithPrice | undefined
-
-    if (!variant) {
-      return null
-    }
+    )
 
     return getPricesForVariant(variant)
   }
