@@ -41,6 +41,10 @@ const nextConfig = {
       },
       {
         protocol: "https",
+        hostname: "api.apcmcomercioesrvltda.com.br",
+      },
+      {
+        protocol: "https",
         hostname: "*.s3.*.amazonaws.com",
       },
       {
