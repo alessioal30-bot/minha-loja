@@ -5,7 +5,7 @@ export const onRequestError: Instrumentation.onRequestError = (
   request,
   context
 ) => {
-  console.error("[storefront] Next.js request error", {
+  const detail = {
     digest: error.digest,
     name: error.name,
     message: error.message,
@@ -15,5 +15,8 @@ export const onRequestError: Instrumentation.onRequestError = (
     routePath: context.routePath,
     routeType: context.routeType,
     renderSource: context.renderSource,
-  })
+  }
+
+  // Keep the full diagnostic in one plain string so Worker logs can preserve it.
+  console.error(`[storefront] Next.js request error ${JSON.stringify(detail)}`)
 }
