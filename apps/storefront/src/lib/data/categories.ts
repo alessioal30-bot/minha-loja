@@ -27,7 +27,16 @@ export const listCategories = async (query?: Record<string, unknown>) => {
 }
 
 export const getCategoryByHandle = async (categoryHandle: string[]) => {
-  const handle = `${categoryHandle.join("/")}`
+  const handle = categoryHandle[categoryHandle.length - 1]
+
+  if (!handle || categoryHandle.length === 0) {
+    return undefined
+  }
+
+  const parentCategoryFields = Array.from(
+    { length: Math.max(categoryHandle.length - 1, 1) },
+    (_, index) => `*${Array(index + 1).fill("parent_category").join(".")}`
+  )
 
   const next = {
     ...(await getCacheOptions("categories")),
@@ -38,19 +47,29 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
       `/store/product-categories`,
       {
         query: {
-          // Category listings are fetched separately and paginated by category ID.
-          // Avoid embedding every related product in this category response.
-          fields: "*category_children",
+          fields: ["*category_children", ...parentCategoryFields].join(", "),
           handle,
         },
         next,
         cache: "force-cache",
       }
     )
-    .then(({ product_categories }) => product_categories[0])
+    .then(({ product_categories }) =>
+      product_categories.find((category) => {
+        const path: string[] = []
+        let current: HttpTypes.StoreProductCategory | null | undefined = category
+
+        while (current) {
+          path.unshift(current.handle)
+          current = current.parent_category
+        }
+
+        return path.join("/") === categoryHandle.join("/")
+      })
+    )
     .catch((error) => {
       console.error("[storefront] getCategoryByHandle failed", {
-        handle,
+        handle: categoryHandle.join("/"),
         message: error instanceof Error ? error.message : String(error),
       })
       throw error
