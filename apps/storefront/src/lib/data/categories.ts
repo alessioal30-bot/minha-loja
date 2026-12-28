@@ -59,7 +59,12 @@ export const getCategoryByHandle = async (categoryHandle: string[]) => {
         const path: string[] = []
         let current: HttpTypes.StoreProductCategory | null | undefined = category
 
+        const visitedIds = new Set<string>()
         while (current) {
+          if (visitedIds.has(current.id)) {
+            break
+          }
+          visitedIds.add(current.id)
           path.unshift(current.handle)
           current = current.parent_category
         }
