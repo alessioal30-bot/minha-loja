@@ -16,6 +16,12 @@ export const listRegions = async () => {
       cache: "force-cache",
     })
     .then(({ regions }) => regions)
+    .catch((error) => {
+      console.error("[storefront] listRegions failed", {
+        message: error instanceof Error ? error.message : String(error),
+      })
+      throw error
+    })
 }
 
 export const retrieveRegion = async (id: string) => {
