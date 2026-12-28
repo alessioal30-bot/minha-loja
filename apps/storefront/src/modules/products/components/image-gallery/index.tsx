@@ -6,10 +6,12 @@ type ImageGalleryProps = {
 }
 
 const ImageGallery = ({ images }: ImageGalleryProps) => {
+  const safeImages = Array.isArray(images) ? images.filter(Boolean) : []
+
   return (
     <div className="flex items-start relative">
       <div className="flex flex-col flex-1 small:mx-16 gap-y-4">
-        {images.map((image, index) => {
+        {safeImages.map((image, index) => {
           return (
             <Container
               key={image.id}
