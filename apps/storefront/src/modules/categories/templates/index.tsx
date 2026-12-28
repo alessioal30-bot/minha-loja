@@ -29,12 +29,17 @@ export default function CategoryTemplate({
   if (!category || !countryCode) notFound()
 
   const parents = [] as HttpTypes.StoreProductCategory[]
+  const visitedParentIds = new Set<string>([category.id])
 
-  const getParents = (category: HttpTypes.StoreProductCategory) => {
-    if (category.parent_category) {
-      parents.push(category.parent_category)
-      getParents(category.parent_category)
+  const getParents = (current: HttpTypes.StoreProductCategory) => {
+    const parent = current.parent_category
+    if (!parent || visitedParentIds.has(parent.id)) {
+      return
     }
+
+    visitedParentIds.add(parent.id)
+    parents.push(parent)
+    getParents(parent)
   }
 
   getParents(category)
