@@ -1,27 +1,22 @@
-type RequestErrorContext = {
-  path: string
-  method: string
-}
+import { type Instrumentation } from "next"
 
-type RequestError = Error & {
-  digest?: string
-}
-
-export function onRequestError(
-  error: unknown,
-  request: RequestErrorContext
-) {
-  const normalizedError =
-    error instanceof Error
-      ? (error as RequestError)
-      : new Error(String(error))
-
-  console.error("[next] request render failure", {
-    path: request.path,
+export const onRequestError: Instrumentation.onRequestError = (
+  error,
+  request,
+  context
+) => {
+  const detail = {
+    digest: error.digest,
+    name: error.name,
+    message: error.message,
+    stack: error.stack,
     method: request.method,
-    name: normalizedError.name,
-    message: normalizedError.message,
-    digest: normalizedError.digest,
-    stack: normalizedError.stack,
-  })
+    path: request.path.split("?")[0],
+    routePath: context.routePath,
+    routeType: context.routeType,
+    renderSource: context.renderSource,
+  }
+
+  // Keep the full diagnostic in one plain string so Worker logs can preserve it.
+  console.error(`[storefront] Next.js request error ${JSON.stringify(detail)}`)
 }
