@@ -6,7 +6,7 @@ import PaymentButton from "../payment-button"
 import { useSearchParams } from "next/navigation"
 import { HttpTypes } from "@medusajs/types"
 
-const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
+const Revisar pedido = ({ cart }: { cart: HttpTypes.StoreCart }) => {
   const searchParams = useSearchParams()
 
   const isOpen = searchParams.get("step") === "review"
@@ -32,7 +32,7 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
             }
           )}
         >
-          Review
+          Revisar pedido
         </Heading>
       </div>
       {isOpen && previousStepsCompleted && (
@@ -54,4 +54,4 @@ const Review = ({ cart }: { cart: HttpTypes.StoreCart }) => {
   )
 }
 
-export default Review
+export default Revisar pedido
