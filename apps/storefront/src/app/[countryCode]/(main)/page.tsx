@@ -29,6 +29,8 @@ export default async function Home() {
           src="/images/banner-3-altos.webp"
           alt="3 Altos Polpas de Frutas. Contato Alessio Medeiros, Jucurutu - RN. WhatsApp +55 84 99838-8771."
           className="block h-auto w-full"
+          width={1600}
+          height={854}
           fetchPriority="high"
         />
       </a>
@@ -44,6 +46,8 @@ export default async function Home() {
           src="/images/banner-maria-rica-whatsapp.webp"
           alt="Maria Rica Lingerie e João Rico: 10% de desconto, cartão em até 18 vezes e frete grátis"
           className="block h-auto w-full"
+          width={2172}
+          height={724}
           loading="lazy"
           decoding="async"
         />
@@ -60,7 +64,9 @@ export default async function Home() {
             src="/images/banner-mary-kay.webp"
             alt="Mary Kay: conheça os produtos de beleza e fale com a consultora pelo WhatsApp."
             className="block h-auto w-full"
-            loading="lazy"
+            width={1983}
+          height={793}
+          loading="lazy"
             decoding="async"
           />
         </a>
@@ -72,7 +78,9 @@ export default async function Home() {
             src="/images/banner-nutricao-alimentar.webp"
             alt="Nutrição alimentar: suplementos e produtos para saúde, energia e bem-estar."
             className="block h-auto w-full"
-            loading="lazy"
+            width={2043}
+          height={770}
+          loading="lazy"
             decoding="async"
           />
         </a>
@@ -84,7 +92,9 @@ export default async function Home() {
             src="/images/banner-missis-moda.webp"
             alt="Missis Moda: conforto que acompanha você. Moda íntima."
             className="block h-auto w-full"
-            loading="lazy"
+            width={1860}
+          height={846}
+          loading="lazy"
             decoding="async"
           />
         </a>
