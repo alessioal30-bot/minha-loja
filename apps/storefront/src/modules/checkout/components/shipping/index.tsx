@@ -93,8 +93,8 @@ const Shipping: React.FC<ShippingProps> = ({
           res
             .filter((r) => r.status === "fulfilled")
             .forEach((p) => {
-              if (p.value?.id) {
-                pricesMap[p.value.id] = p.value.amount ?? 0
+              if (p.value?.id && typeof p.value.amount === "number" && Number.isFinite(p.value.amount) && p.value.amount >= 0) {
+                pricesMap[p.value.id] = p.value.amount
               }
             })
 
@@ -279,7 +279,9 @@ const Shipping: React.FC<ShippingProps> = ({
                               amount: option.amount!,
                               currency_code: cart?.currency_code,
                             })
-                          ) : calculatedPricesMap[option.id] ? (
+                          ) : calculatedPricesMap[option.id] === 0 ? (
+                            "Frete grátis"
+                          ) : typeof calculatedPricesMap[option.id] === "number" ? (
                             convertToLocale({
                               amount: calculatedPricesMap[option.id],
                               currency_code: cart?.currency_code,
