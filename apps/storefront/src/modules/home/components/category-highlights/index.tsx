@@ -2,29 +2,35 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 
 const categories = [
   {
-    href: "/categories/farmaceuticos",
-    title: "Farmacêuticos",
-    image: "/images/farmaceuticos-luvas-mascaras.webp",
-    alt: "Luvas, máscaras e itens farmacêuticos",
+    "title": "Farmacêuticos",
+    "href": "/categories/farmaceuticos",
+    "image": "/images/farmaceuticos-luvas-mascaras.webp"
   },
   {
-    href: "/categories/cosmeticos",
-    title: "Cosméticos",
-    image: "/images/banner-mary-kay.webp",
-    alt: "Cosméticos e cuidados com a beleza",
+    "title": "Cosméticos",
+    "href": "/categories/cosmeticos",
+    "image": "/images/banner-mary-kay.webp"
   },
   {
-    href: "/categories/nutricao-alimentar",
-    title: "Nutrição Alimentar",
-    image: "/images/nutricao-comida-suplementos-vitaminas.webp",
-    alt: "Alimentos, suplementos e nutrição",
+    "title": "Nutrição Alimentar",
+    "href": "/categories/nutricao-alimentar",
+    "image": "/images/nutricao-comida-suplementos-vitaminas.webp"
   },
   {
-    href: "/categories/ecossistema-moda",
-    title: "Ecossistema Moda",
-    image: "/images/banner-moda.webp",
-    alt: "Moda masculina e feminina",
+    "title": "Moda",
+    "href": "/categories/ecossistema-moda",
+    "image": "/images/am-shopping/moda-verde.jpg"
   },
+  {
+    "title": "Moda Íntima",
+    "href": "/moda-intima",
+    "image": "/images/banner-missis-moda.webp"
+  },
+  {
+    "title": "Acessórios",
+    "href": "/categories/ecossistema-moda/acessorios",
+    "image": "/images/am-shopping/orient-yn6ss030.jpg"
+  }
 ]
 
 export default function CategoryHighlights() {
@@ -39,7 +45,7 @@ export default function CategoryHighlights() {
             </h2>
           </div>
         </div>
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="grid grid-cols-2 gap-3 md:grid-cols-3 xl:grid-cols-6">
           {categories.map((category) => (
             <LocalizedClientLink
               key={category.href}
@@ -48,14 +54,17 @@ export default function CategoryHighlights() {
             >
               <img
                 src={category.image}
-                alt={category.alt}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+
+                alt=""
+                className={category.title === "Moda"
+                  ? "absolute -top-[1%] -left-[42%] h-auto w-[184%] max-w-none"
+                  : "absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"}
                 loading="lazy"
                 decoding="async"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#081225]/90 via-[#081225]/10 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-5 text-white">
-                <h3 className="text-xl font-semibold">{category.title}</h3>
+              <div className="absolute inset-x-0 bottom-0 p-3 text-white">
+                <h3 className="text-base font-semibold leading-tight">{category.title}</h3>
                 <span className="mt-2 inline-flex items-center gap-2 text-sm font-medium text-white/90">
                   Ver categoria <span aria-hidden="true">→</span>
                 </span>

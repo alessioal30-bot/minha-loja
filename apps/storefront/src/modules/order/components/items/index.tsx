@@ -27,7 +27,7 @@ const Items = ({ order }: ItemsProps) => {
                   return (
                     <Item
                       key={item.id}
-                      item={item.name}
+                      item={item}
                       currencyCode={order.currency_code}
                     />
                   )

@@ -128,6 +128,19 @@ export const listProductsWithSort = async ({
     new Set((optionValueIds || []).filter(Boolean))
   )
 
+  if (sortBy === "created_at" && !queryParams?.id?.length) {
+    return listProducts({
+      pageParam: page,
+      countryCode,
+      queryParams: {
+        ...queryParams,
+        ...(optionFilters.length ? { option_value_id: optionFilters } : {}),
+        order: "-created_at",
+        limit,
+      },
+    })
+  }
+
   const {
     response: { products },
   } = await listProducts({

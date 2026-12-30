@@ -1,3 +1,4 @@
+import { categoryBrands } from "./brands"
 import { notFound } from "next/navigation"
 import { Suspense } from "react"
 
@@ -10,13 +11,15 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 import { HttpTypes } from "@medusajs/types"
 import { OptionValueIds } from "@lib/util/product-option-filters"
 
-export default function CategoryTemplate({
+export default async function CategoryTemplate({
   category,
+  brand,
   sortBy,
   page,
   countryCode,
   optionValueIds,
 }: {
+  brand?: string
   category: HttpTypes.StoreProductCategory
   sortBy?: SortOptions
   page?: string
@@ -28,6 +31,8 @@ export default function CategoryTemplate({
 
   if (!category || !countryCode) notFound()
 
+  const groups = await categoryBrands(category.id, countryCode).catch(() => new Map<string, { name: string, ids: string[] }>())
+  const selected = brand ? groups.get(brand) : undefined
   const parents = [] as HttpTypes.StoreProductCategory[]
   const visitedParentIds = new Set<string>([category.id])
 
@@ -49,12 +54,29 @@ export default function CategoryTemplate({
       className="flex flex-col small:flex-row small:items-start py-6 content-container"
       data-testid="category-container"
     >
-      <RefinementList
-        sortBy={sort}
-        data-testid="sort-by-container"
-        hideOptionsPicker
-      />
-      <div className="w-full">
+      <aside className="mb-6 small:mr-6 small:w-56 small:shrink-0">
+        {groups.size > 0 && (
+          <nav aria-label="Marcas" className="mb-6">
+            <h2 className="mb-3 text-lg font-semibold text-[#071d49]">Marcas</h2>
+            <div className="flex flex-wrap gap-2">
+              {[["", "Todas"], ...Array.from(groups, ([key, group]) => [key, group.name]).sort((a, b) => a[1].localeCompare(b[1], "pt-BR"))].map(([key, name]) => {
+                const params = new URLSearchParams({ sortBy: sort })
+                if (key) params.set("marca", key)
+                optionValueIds?.forEach(id => params.append("optionValueIds", id))
+                const active = selected ? brand === key : !key
+                return (
+                  <a key={key} href={"?" + params.toString()} aria-current={active ? "page" : undefined}
+                    className={"rounded-full border px-3 py-2 text-sm " + (active ? "bg-[#071d49] text-white" : "bg-white text-[#071d49]")}>
+                    {name}
+                  </a>
+                )
+              })}
+            </div>
+          </nav>
+        )}
+        <RefinementList sortBy={sort} data-testid="sort-by-container" hideOptionsPicker />
+      </aside>
+      <div className="min-w-0 w-full">
         <div className="flex flex-row mb-8 text-2xl-semi gap-4">
           {parents &&
             parents.map((parent) => (
@@ -71,6 +93,12 @@ export default function CategoryTemplate({
             ))}
           <h1 data-testid="category-page-title">{category.name}</h1>
         </div>
+        {category.handle === "ecossistema-moda" && (
+          <nav aria-label="Moda" className="mb-6 flex gap-5 font-semibold text-blue-700">
+            <LocalizedClientLink href="/categories/ecossistema-moda/feminino">Feminino</LocalizedClientLink>
+            <LocalizedClientLink href="/categories/ecossistema-moda/masculino">Masculino</LocalizedClientLink>
+          </nav>
+        )}
         {category.description && (
           <div className="mb-8 text-base-regular">
             <p>{category.description}</p>
@@ -100,6 +128,7 @@ export default function CategoryTemplate({
             sortBy={sort}
             page={pageNumber}
             categoryId={category.id}
+            productsIds={selected?.ids}
             countryCode={countryCode}
             optionValueIds={optionValueIds}
           />

@@ -1,3 +1,4 @@
+import InteractiveLink from "@modules/common/components/interactive-link"
 import { listProductsWithSort } from "@lib/data/products"
 import { getRegion } from "@lib/data/regions"
 import { OptionValueIds } from "@lib/util/product-option-filters"
@@ -8,6 +9,7 @@ import { SortOptions } from "@modules/store/components/refinement-list/sort-prod
 const PRODUCT_LIMIT = 12
 
 type PaginatedProductsParams = {
+  q?: string
   limit: number
   collection_id?: string[]
   category_id?: string[]
@@ -21,13 +23,15 @@ export default async function PaginatedProducts({
   collectionId,
   categoryId,
   productsIds,
+  search,
   countryCode,
   optionValueIds,
 }: {
   sortBy?: SortOptions
   page: number
   collectionId?: string
-  categoryId?: string
+  categoryId?: string | string[]
+  search?: string
   productsIds?: string[]
   countryCode: string
   optionValueIds?: OptionValueIds
@@ -36,12 +40,14 @@ export default async function PaginatedProducts({
     limit: 12,
   }
 
+  if (search) queryParams.q = search
+
   if (collectionId) {
     queryParams["collection_id"] = [collectionId]
   }
 
   if (categoryId) {
-    queryParams["category_id"] = [categoryId]
+    queryParams["category_id"] = Array.isArray(categoryId) ? categoryId : [categoryId]
   }
 
   if (productsIds) {
@@ -52,30 +58,26 @@ export default async function PaginatedProducts({
     queryParams["order"] = "created_at"
   }
 
-  const region = await getRegion(countryCode)
-
-  if (!region) {
-    return null
-  }
-
-  const {
-    response: { products, count },
-  } = await listProductsWithSort({
-    page,
-    queryParams,
-    sortBy,
-    countryCode,
-    optionValueIds,
-  })
+  const [region, result] = await Promise.all([getRegion(countryCode), listProductsWithSort({ page, queryParams, sortBy, countryCode, optionValueIds })]);
+  if (!region) return null;
+  const { response: { products, count } } = result
 
   const totalPages = Math.ceil(count / PRODUCT_LIMIT)
 
   return (
     <>
       <ul
-        className="grid grid-cols-2 w-full small:grid-cols-3 medium:grid-cols-4 gap-x-6 gap-y-8"
+        className="grid grid-cols-2 w-full md:grid-cols-4 gap-x-6 gap-y-8"
         data-testid="products-list"
       >
+        {(categoryId || search) && !products.length && (
+          <li className="col-span-full py-8" data-testid="empty-category-message">
+            <p className="mb-4 text-slate-700">
+              {search ? "Nenhum produto encontrado para esta busca." : "Nenhum produto encontrado nesta categoria."}
+            </p>
+            <InteractiveLink href="/buscar">Ver todos os produtos</InteractiveLink>
+          </li>
+        )}
         {products.map((p) => {
           return (
             <li key={p.id}>

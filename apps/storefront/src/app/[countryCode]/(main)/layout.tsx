@@ -8,12 +8,13 @@ export const metadata: Metadata = {
   metadataBase: new URL(getBaseURL()),
 }
 
-export default function PageLayout(props: { children: React.ReactNode }) {
+export default async function PageLayout(props: { params: Promise<{ countryCode: string }>, children: React.ReactNode }) {
   return (
     <>
-      <Nav />
+      <Nav countryCode={(await props.params).countryCode} />
       {props.children}
       <Footer />
+      <div className="h-20 md:hidden" />
     </>
   )
 }

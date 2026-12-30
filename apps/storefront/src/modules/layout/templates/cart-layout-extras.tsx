@@ -9,7 +9,7 @@ export default async function CartLayoutExtras() {
 
     if (!cart) return null
 
-    let shippingOptions = []
+    let shippingOptions: Awaited<ReturnType<typeof listCartOptions>>["shipping_options"] = []
     try {
       const { shipping_options } = await listCartOptions()
       shippingOptions = shipping_options

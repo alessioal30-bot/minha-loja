@@ -1,111 +1,69 @@
-import { Metadata } from "next"
-
-import ImageCarousel from "@modules/home/components/image-carousel"
 import CategoryHighlights from "@modules/home/components/category-highlights"
-import LocalizedClientLink from "@modules/common/components/localized-client-link"
+import BannerCarousel from "@modules/home/components/banner-carousel"
+import ImageCarousel from "@modules/home/components/image-carousel"
+import Link from "@modules/common/components/localized-client-link"
+import { listProducts } from "@lib/data/products"
+import { getRegion } from "@lib/data/regions"
+import ProductPreview from "@modules/products/components/product-preview"
 
-export const metadata: Metadata = {
-  title: "AM Suplementos e Vestuário",
+
+export const metadata = {
+  title: "AM Multimarcas | Shopping Jucurutu",
   description: "Moda, suplementos e beleza com atendimento pelo WhatsApp.",
 }
 
-export default async function Home() {
+const categories = [
+  ["Farmacêuticos", "/categories/farmaceuticos", "farmaceuticos-luvas-mascaras.webp"],
+  ["Cosméticos", "/categories/cosmeticos", "banner-mary-kay.webp"],
+  ["Nutrição Alimentar", "/categories/nutricao-alimentar", "nutricao-comida-suplementos-vitaminas.webp"],
+  ["Moda", "/categories/ecossistema-moda", "am-shopping/moda-verde.jpg"],
+  ["Moda Íntima", "/moda-intima", "banner-missis-moda.webp"],
+  ["Acessórios", "/categories/ecossistema-moda/acessorios", "am-shopping/orient-yn6ss030.jpg"],
+]
+
+export default async function Home({ params }: { params: Promise<{ countryCode: string }> }) {
+  const { countryCode } = await params
+  const [region, result] = await Promise.all([
+    getRegion(countryCode),
+    listProducts({ countryCode, queryParams: { limit: 4, order: "-created_at", fields: "id,title,handle,thumbnail,images,*variants.calculated_price" } }),
+  ])
+
   return (
-    <main className="bg-white">
-      <section className="bg-[#111a30] text-white">
-        <div className="mx-auto flex min-h-[76px] max-w-7xl flex-wrap items-center justify-center gap-4 px-4 py-3 sm:gap-6 md:px-8">
-          <a href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20quero%20fazer%20um%20or%C3%A7amento%20no%20atacado" className="rounded-full bg-white px-6 py-3 text-sm font-medium text-[#111a30] hover:bg-slate-100">
-            Orçamento no atacado
-          </a>
-          <span className="text-center text-xl font-bold tracking-wide sm:text-2xl">SHOPPING JUCURUTU</span>
-          <LocalizedClientLink href="/store" className="rounded-full bg-[#ffd34d] px-6 py-3 text-sm font-bold text-[#111a30] hover:bg-amber-300">
-            3 por R$ 150,00
-          </LocalizedClientLink>
+    <div className="bg-white text-[#071d49]">
+      <h1 className="sr-only">AM Multimarcas — Shopping Jucurutu</h1>
+      <nav id="categorias" aria-label="Departamentos" className="scroll-mt-40 mx-auto grid max-w-7xl grid-cols-3 gap-x-1 gap-y-4 px-2 py-5 md:grid-cols-6 md:px-5">
+        {categories.map(([name, href, image]) => (
+          <Link key={name} href={href} className="group flex flex-col items-center gap-2 text-center text-xs font-semibold sm:text-sm lg:text-base">
+            <span className="relative grid aspect-square w-[86%] max-w-[134px] place-items-center overflow-hidden rounded-full border-2 border-[#4169e1] bg-[#b9e3ff] transition group-hover:border-[#005f73]">
+              <img src={"/images/" + image} alt="" className={name === "Moda" ? "absolute -top-[1%] -left-[46%] h-auto w-[200%] max-w-none" : "h-full w-full object-cover"} />
+            </span>
+            {name}
+          </Link>
+        ))}
+      </nav>
+      <BannerCarousel />
+      <section className="mx-auto max-w-7xl px-3 py-4 sm:px-6">
+        <div className="mb-4 flex items-center justify-between">
+          <h2 className="text-2xl font-bold md:text-3xl">Novidades</h2>
+          <Link href="/buscar" className="font-semibold text-[#0033cc]">Ver tudo →</Link>
         </div>
+        <ul className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {region && result.response.products.map(product => (
+            <li key={product.id}><ProductPreview product={product} region={region} /></li>
+          ))}
+        </ul>
       </section>
-
-      <a href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20quero%20conhecer%20as%20polpas%20de%20frutas%203%20Altos" target="_blank" rel="noopener noreferrer" className="block bg-[#fff9ef]" aria-label="3 Altos Polpas de Frutas. Jucurutu, RN. WhatsApp +55 84 99838-8771">
-        <img
-          src="/images/banner-3-altos.webp"
-          alt="3 Altos Polpas de Frutas. Contato Alessio Medeiros, Jucurutu - RN. WhatsApp +55 84 99838-8771."
-          className="block h-auto w-full"
-          width={1600}
-          height={854}
-          fetchPriority="high"
-        />
-      </a>
-
-      <a
-        href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20a%20Maria%20Rica%20e%20Jo%C3%A3o%20Rico"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="relative block overflow-hidden bg-[#870d3d]"
-        aria-label="Maria Rica e João Rico: fale com a AM pelo WhatsApp +55 84 99838-8771"
-      >
-        <img
-          src="/images/banner-maria-rica-whatsapp.webp"
-          alt="Maria Rica Lingerie e João Rico: 10% de desconto, cartão em até 18 vezes e frete grátis"
-          className="block h-auto w-full"
-          width={2172}
-          height={724}
-          loading="lazy"
-          decoding="async"
-        />
-        <span className="absolute bottom-[3%] left-[30%] flex h-[13%] w-[43%] items-center justify-center rounded-full bg-[#870d3d] px-1 text-[clamp(10px,2.25vw,30px)] font-bold text-white sm:bottom-[4%]">
-          WhatsApp +55 84 99838-8771
-        </span>
-      </a>
-
+      <section id="ofertas" className="flex scroll-mt-44 flex-wrap items-center justify-center gap-4 bg-[#071d49] p-5">
+        <h2 className="w-full text-center text-2xl font-bold text-white">Promoções</h2>
+        <div className="mx-auto grid max-w-4xl grid-cols-2 items-center gap-3">
+          <a className="col-span-2 block overflow-hidden rounded-xl bg-white" href="https://wa.me/5584998388771?text=Ol%C3%A1!%20Quero%20consultar%20a%20oferta%20de%203%20b%C3%A1sicas%20Schalk%20e%20Crosby%20por%20R%24%20149%2C90%20%C2%B7%20Avulsa%20R%24%2089%2C90"><img className="w-full h-auto" loading="lazy" src="/images/am-shopping/oferta-combinadas.png" alt="3 básicas Schalk e Crosby por R$ 149,90 · Avulsa R$ 89,90" /></a>
+          <a className="block overflow-hidden rounded-xl bg-white" href="https://wa.me/5584998388771?text=Ol%C3%A1!%20Quero%20consultar%20a%20oferta%20de%203%20b%C3%A1sicas%20Schalk%20por%20R%24%20149%2C90"><img className="w-full h-auto" loading="lazy" src="/images/am-shopping/oferta-branca.png" alt="3 básicas Schalk por R$ 149,90" /></a>
+          <a className="block overflow-hidden rounded-xl bg-white" href="https://wa.me/5584998388771?text=Ol%C3%A1!%20Quero%20consultar%20a%20oferta%20de%202%20camisetas%20premium%20Schalk%20por%20R%24%20150%2C00%20%C2%B7%20Frete%20gr%C3%A1tis%20e%20at%C3%A9%2018x"><img className="w-full h-auto" loading="lazy" src="/images/am-shopping/oferta-premium.png" alt="2 camisetas premium Schalk por R$ 150,00 · Frete grátis e até 18x" /></a>
+        </div>
+        <a className="rounded-full bg-white px-6 py-3 font-semibold" href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20quero%20fazer%20um%20or%C3%A7amento%20no%20atacado">Orçamento no atacado</a>
+      </section>
       <CategoryHighlights />
-
-      <section aria-label="Campanha Mary Kay" className="w-full bg-white">
-        <a href="https://wa.me/558499893205?text=Ol%C3%A1%2C%20quero%20saber%20mais%20sobre%20Mary%20Kay">
-          <img
-            src="/images/banner-mary-kay.webp"
-            alt="Mary Kay: conheça os produtos de beleza e fale com a consultora pelo WhatsApp."
-            className="block h-auto w-full"
-            width={1983}
-          height={793}
-          loading="lazy"
-            decoding="async"
-          />
-        </a>
-      </section>
-
-      <section aria-label="Campanha de nutrição alimentar" className="w-full bg-white">
-        <a href="/categories/nutricao-alimentar">
-          <img
-            src="/images/banner-nutricao-alimentar.webp"
-            alt="Nutrição alimentar: suplementos e produtos para saúde, energia e bem-estar."
-            className="block h-auto w-full"
-            width={2043}
-          height={770}
-          loading="lazy"
-            decoding="async"
-          />
-        </a>
-      </section>
-
-      <section aria-label="Missis Moda — moda íntima" className="w-full bg-white">
-        <a href="/categories/ecossistema-moda/moda-intima">
-          <img
-            src="/images/banner-missis-moda.webp"
-            alt="Missis Moda: conforto que acompanha você. Moda íntima."
-            className="block h-auto w-full"
-            width={1860}
-          height={846}
-          loading="lazy"
-            decoding="async"
-          />
-        </a>
-        <div className="flex flex-wrap items-center justify-center gap-x-8 gap-y-2 bg-[#9f3040] px-4 py-3 text-sm font-medium text-white">
-          <span>Fale com a Missis Moda:</span>
-          <a href="https://wa.me/5584998388771" className="underline underline-offset-2">WhatsApp +55 84 99838-8771</a>
-          <a href="https://wa.me/558496130844" className="underline underline-offset-2">WhatsApp +55 84 9613-0844</a>
-        </div>
-      </section>
-
       <ImageCarousel />
-    </main>
+    </div>
   )
 }

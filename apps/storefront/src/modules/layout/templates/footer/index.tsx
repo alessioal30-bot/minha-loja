@@ -66,9 +66,9 @@ export default function Footer() {
           </label>
         </div>
         <div className="am-partner-viewport overflow-hidden">
-          <div className="am-partner-track flex w-max items-center gap-3">
-            {[0, 1].map((copy) => (
-              <div key={copy} className="flex shrink-0 items-center gap-3 pr-3" aria-hidden={copy === 1}>
+          <div className="am-partner-track flex w-max items-center">
+            {[0, 1, 2, 3].map((copy) => (
+              <div key={copy} className="flex shrink-0 items-center gap-3 pr-3" aria-hidden={copy !== 0}>
                 {[
                   ["crosby.jpg", "Crosby"],
                   ["mapada-mina.jpg", "Mapa da Mina"],
@@ -86,8 +86,8 @@ export default function Footer() {
           </div>
         </div>
         <style>{`
-          @keyframes am-partner-marquee { to { transform: translateX(-50%); } }
-          .am-partner-track { animation: am-partner-marquee 36s linear infinite; }
+          @keyframes am-partner-marquee { from { transform: translateX(0); } to { transform: translateX(-25%); } }
+          .am-partner-track { animation: am-partner-marquee 12s linear infinite; }
           section:has(.am-partner-pause:checked) .am-partner-track { animation-play-state: paused; }
         `}</style>
       </section>

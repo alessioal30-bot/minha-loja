@@ -156,7 +156,7 @@ const CartDropdown = ({
                               </div>
                               <div className="flex justify-end">
                                 <LineItemPrice
-                                  item={item.name}
+                                  item={item}
                                   style="tight"
                                   currencyCode={cartState.currency_code}
                                 />

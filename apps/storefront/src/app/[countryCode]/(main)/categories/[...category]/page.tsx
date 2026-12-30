@@ -67,6 +67,7 @@ export default async function CategoryPage(props: Props) {
   return (
     <CategoryTemplate
       category={productCategory}
+      brand={typeof searchParams.marca === "string" ? searchParams.marca : ""}
       sortBy={sortBy}
       page={page}
       countryCode={params.countryCode}

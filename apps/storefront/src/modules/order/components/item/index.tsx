@@ -37,14 +37,14 @@ const Item = ({ item, currencyCode }: ItemProps) => {
               <span data-testid="product-quantity">{item.quantity}</span>x{" "}
             </Text>
             <LineItemUnitPrice
-              item={item.name}
+              item={item}
               style="tight"
               currencyCode={currencyCode}
             />
           </span>
 
           <LineItemPrice
-            item={item.name}
+            item={item}
             style="tight"
             currencyCode={currencyCode}
           />
