@@ -20,7 +20,7 @@ const Thumbnail: React.FC<ThumbnailProps> = ({
   className,
   "data-testid": dataTestid,
 }) => {
-  const initialImage = thumbnail || images?.[0]?.url
+  const initialImage = thumbnail || images?.find(image => image?.url)?.url
 
   return (
     <Container
@@ -51,7 +51,7 @@ const ImageOrPlaceholder = ({
   return image ? (
     <img
       src={image}
-      alt="Thumbnail"
+      alt="Foto do produto"
       className="absolute inset-0 h-full w-full object-cover object-center"
       draggable={false}
       loading="lazy"

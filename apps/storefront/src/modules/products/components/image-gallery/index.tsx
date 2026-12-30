@@ -3,10 +3,12 @@ import { Container } from "@modules/common/components/ui"
 
 type ImageGalleryProps = {
   images: HttpTypes.StoreProductImage[]
+  thumbnail?: string | null
 }
 
-const ImageGallery = ({ images }: ImageGalleryProps) => {
-  const safeImages = Array.isArray(images) ? images.filter(Boolean) : []
+const ImageGallery = ({ images, thumbnail }: ImageGalleryProps) => {
+  const gallery = (images ?? []).filter(image => image?.url)
+  const safeImages = gallery.length || !thumbnail ? gallery : [{ id: "product-thumbnail", url: thumbnail }]
 
   return (
     <div className="flex items-start relative">
@@ -25,7 +27,7 @@ const ImageGallery = ({ images }: ImageGalleryProps) => {
                   loading={index <= 2 ? "eager" : "lazy"}
                   decoding="async"
                   className="absolute inset-0 h-full w-full rounded-rounded object-cover"
-                  alt={`Product image ${index + 1}`}
+                  alt={`Foto do produto ${index + 1}`}
                 />
               )}
             </Container>

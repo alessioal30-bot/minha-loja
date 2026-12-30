@@ -16,6 +16,15 @@ export async function generateStaticParams() {
   return []
 }
 
+function productHandle(raw: string) {
+  try {
+    const decoded = decodeURIComponent(raw)
+    return /[\\/\x00-\x1f]/.test(decoded) ? raw : decoded
+  } catch {
+    return raw
+  }
+}
+
 function getImagesForVariant(
   product: HttpTypes.StoreProduct,
   selectedVariantId?: string
@@ -35,7 +44,7 @@ function getImagesForVariant(
 
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const params = await props.params
-  const { handle } = params
+  const handle = productHandle(params.handle)
   const region = await getRegion(params.countryCode)
 
   if (!region) {
@@ -75,7 +84,7 @@ export default async function ProductPage(props: Props) {
 
   const pricedProduct = await listProducts({
     countryCode: params.countryCode,
-    queryParams: { handle: params.handle },
+    queryParams: { handle: productHandle(params.handle) },
   }).then(({ response }) => response.products[0])
 
   if (!pricedProduct) {
