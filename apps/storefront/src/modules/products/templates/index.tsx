@@ -1,3 +1,5 @@
+import { isQuoteOnly } from "@lib/util/quote-only"
+import Contact from "@modules/products/components/product-preview/contact"
 import React, { Suspense } from "react"
 
 import ImageGallery from "@modules/products/components/image-gallery"
@@ -43,6 +45,13 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           <ImageGallery images={images} thumbnail={product.thumbnail} />
         </div>
         <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-12">
+          {isQuoteOnly(product.handle) ? (
+            <div className="flex flex-col gap-4 rounded-2xl bg-slate-50 p-5 text-[#071d49]">
+              <p className="text-xl font-bold">Preço sob consulta</p>
+              <Contact title={product.title} handle={product.handle} expanded />
+            </div>
+          ) : (
+          <>
           <ProductOnboardingCta />
           <Suspense
             fallback={
@@ -55,6 +64,8 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
           >
             <ProductActionsWrapper product={product} region={region} />
           </Suspense>
+          </>
+          )}
         </div>
       </div>
       <div

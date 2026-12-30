@@ -1,3 +1,4 @@
+import { isQuoteOnly } from "@lib/util/quote-only"
 import { Text } from "@modules/common/components/ui"
 import { getProductPrice } from "@lib/util/get-product-price"
 import { HttpTypes } from "@medusajs/types"
@@ -28,7 +29,7 @@ export default async function ProductPreview({
       <Favorite product={{ title: product.title, handle: product.handle, thumbnail: product.thumbnail }} />
       <div className="mt-1 flex flex-wrap items-center justify-between gap-1">
         <LocalizedClientLink href={href} className="flex flex-col font-bold text-[#071d49]">
-          {cheapestPrice ? <PreviewPrice price={cheapestPrice} /> : "Consultar"}
+          {isQuoteOnly(product.handle) ? "Preço sob consulta" : cheapestPrice ? <PreviewPrice price={cheapestPrice} /> : "Consultar"}
         </LocalizedClientLink>
         <Contact title={product.title} handle={product.handle} />
       </div>
