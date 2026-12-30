@@ -12,7 +12,7 @@ const items = [
   ["Moda Íntima", "/moda-intima"],
   ["Acessórios", "/categories/ecossistema-moda/acessorios"],
   ["Ofertas", "/#ofertas"],
-  ["Atacado e empresas", "/#ofertas"],
+  ["Atacado e empresas", "/#atacado"],
   ["Favoritos", "/favoritos"],
   ["Contato", "/contato"],
   ["Minha conta", "/account"],

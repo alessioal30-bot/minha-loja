@@ -53,17 +53,29 @@ export default async function Home({ params }: { params: Promise<{ countryCode: 
           ))}
         </ul>
       </section>
-      <section id="ofertas" className="flex scroll-mt-44 flex-wrap items-center justify-center gap-4 bg-[#071d49] p-5">
-        <h2 className="w-full text-center text-2xl font-bold text-white">Promoções</h2>
-        <div className="mx-auto grid max-w-4xl grid-cols-2 items-center gap-3">
-          <a className="col-span-2 block overflow-hidden rounded-xl bg-white" href="https://wa.me/5584998388771?text=Ol%C3%A1!%20Quero%20consultar%20a%20oferta%20de%203%20b%C3%A1sicas%20Schalk%20e%20Crosby%20por%20R%24%20149%2C90%20%C2%B7%20Avulsa%20R%24%2089%2C90"><img className="w-full h-auto" loading="lazy" src="/images/am-shopping/oferta-combinadas.png" alt="3 básicas Schalk e Crosby por R$ 149,90 · Avulsa R$ 89,90" /></a>
-          <a className="block overflow-hidden rounded-xl bg-white" href="https://wa.me/5584998388771?text=Ol%C3%A1!%20Quero%20consultar%20a%20oferta%20de%203%20b%C3%A1sicas%20Schalk%20por%20R%24%20149%2C90"><img className="w-full h-auto" loading="lazy" src="/images/am-shopping/oferta-branca.png" alt="3 básicas Schalk por R$ 149,90" /></a>
-          <a className="block overflow-hidden rounded-xl bg-white" href="https://wa.me/5584998388771?text=Ol%C3%A1!%20Quero%20consultar%20a%20oferta%20de%202%20camisetas%20premium%20Schalk%20por%20R%24%20150%2C00%20%C2%B7%20Frete%20gr%C3%A1tis%20e%20at%C3%A9%2018x"><img className="w-full h-auto" loading="lazy" src="/images/am-shopping/oferta-premium.png" alt="2 camisetas premium Schalk por R$ 150,00 · Frete grátis e até 18x" /></a>
+      <section id="atacado" className="mx-auto max-w-7xl scroll-mt-44 px-3 py-6 sm:px-6">
+        <div className="flex flex-col items-start gap-6 rounded-3xl bg-gradient-to-r from-[#071d49] via-[#093778] to-[#005f73] p-6 text-white md:flex-row md:items-center md:justify-between md:p-10">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#b9e3ff]">Para empresas e revendedores</p>
+            <h2 className="mt-2 text-3xl font-bold">Compras no atacado</h2>
+            <p className="mt-3 max-w-lg text-base">Envie sua lista de produtos, as quantidades e o CEP de entrega para receber uma cotação pelo WhatsApp.</p>
+          </div>
+          <a href={"https://wa.me/5584998388771?text=" + encodeURIComponent("Olá, AM Multimarcas! Quero uma cotação no atacado.\nProdutos e quantidades: \nCEP de entrega: ")}
+            target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-3 rounded-full bg-white px-6 py-4 font-bold text-[#071d49] shadow-lg hover:bg-[#b9e3ff]">
+            Solicitar cotação <span aria-hidden="true">↗</span>
+          </a>
         </div>
-        <a className="rounded-full bg-white px-6 py-3 font-semibold" href="https://wa.me/5584998388771?text=Ol%C3%A1%2C%20quero%20fazer%20um%20or%C3%A7amento%20no%20atacado">Orçamento no atacado</a>
       </section>
       <CategoryHighlights />
       <ImageCarousel />
+      <a href={"https://wa.me/5584998388771?text=" + encodeURIComponent("Olá, AM Multimarcas! Preciso de ajuda com uma compra.")}
+        target="_blank" rel="noopener noreferrer" aria-label="Falar com a AM Multimarcas pelo WhatsApp"
+        className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-30 grid h-14 w-14 place-items-center rounded-full border-2 border-white text-white transition hover:scale-105 md:bottom-6 md:right-6"
+        style={{ background: "radial-gradient(circle at 35% 20%, #75f676, #089f38 55%, #006524)", boxShadow: "0 4px 12px #0004, inset 0 -3px 4px #004c24" }}>
+        <svg viewBox="0 0 32 32" aria-hidden="true" className="h-10 w-10 fill-current">
+        <path d="M16.01 3.2A12.7 12.7 0 0 0 5.08 22.36L3.4 28.5l6.3-1.65A12.7 12.7 0 1 0 16.01 3.2Zm0 23.1c-1.93 0-3.83-.52-5.48-1.5l-.4-.24-3.74.98 1-3.64-.26-.42a10.36 10.36 0 1 1 8.88 4.82Zm5.69-7.76c-.31-.16-1.84-.91-2.13-1.02-.28-.1-.49-.16-.7.16-.2.31-.8 1.02-.98 1.23-.18.2-.36.23-.67.08-.31-.16-1.31-.48-2.5-1.53-.93-.83-1.55-1.85-1.73-2.16-.18-.31-.02-.48.14-.64.14-.14.31-.36.47-.54.15-.18.2-.31.31-.52.1-.2.05-.39-.03-.54-.08-.16-.7-1.7-.96-2.33-.25-.6-.51-.52-.7-.53h-.6c-.2 0-.54.08-.82.39-.28.31-1.07 1.05-1.07 2.56s1.1 2.98 1.25 3.19c.16.2 2.17 3.31 5.27 4.64.74.32 1.32.52 1.77.66.74.23 1.42.2 1.95.12.59-.09 1.84-.75 2.1-1.48.26-.72.26-1.33.18-1.47-.08-.13-.28-.21-.59-.36Z" />
+      </svg>
+      </a>
     </div>
   )
 }

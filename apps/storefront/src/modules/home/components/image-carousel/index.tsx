@@ -2,13 +2,14 @@
 
 import { useEffect, useRef, useState } from "react"
 
-const images = [
+const images: { src: string, alt: string, fit: string, offer?: string }[] = [
   { src: "/images/carousel/basica-vinho.webp", alt: "Camiseta básica vinho Schalk", fit: "contain" },
-  { src: "/images/carousel/basica-branca.webp", alt: "Camiseta básica branca Schalk", fit: "contain" },
+  { src: "/images/am-shopping/oferta-branca.png", alt: "3 básicas Schalk por R$ 149,90", fit: "contain", offer: "3 básicas Schalk por R$ 149,90" },
+  { src: "/images/am-shopping/oferta-premium.png", alt: "2 camisetas premium Schalk por R$ 150,00", fit: "contain", offer: "2 camisetas premium Schalk por R$ 150,00" },
   { src: "/images/carousel/basica-amarela.webp", alt: "Camiseta básica amarela Schalk", fit: "contain" },
   { src: "/images/carousel/crosby-preta.webp", alt: "Camiseta básica preta Crosby", fit: "contain" },
   { src: "/images/carousel/crosby-coral.webp", alt: "Camiseta feminina coral Crosby", fit: "contain" },
-  { src: "/images/carousel/montagem-modelos.webp", alt: "Modelos de camisetas básicas Schalk e Crosby", fit: "contain" },
+  { src: "/images/am-shopping/oferta-combinadas.png", alt: "3 básicas Schalk e Crosby por R$ 149,90", fit: "contain", offer: "3 básicas Schalk e Crosby por R$ 149,90" },
   ...Array.from({ length: 10 }, (_, index) => {
     const number = String(index + 1).padStart(2, "0")
     return {
@@ -22,89 +23,38 @@ const images = [
 export default function ImageCarousel() {
   const trackRef = useRef<HTMLDivElement>(null)
   const [paused, setPaused] = useState(false)
-  const [inView, setInView] = useState(false)
-  const [pageVisible, setPageVisible] = useState(true)
-  const [reducedMotion, setReducedMotion] = useState(false)
+  const motion = useRef<Animation | null>(null)
+  const touch = useRef<number | null>(null)
+  const step = 3000
 
   useEffect(() => {
     const track = trackRef.current
     if (!track) return
-
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: "100px" }
+    const animation = track.animate(
+      [{ transform: "translateX(0)" }, { transform: "translateX(-50%)" }],
+      { duration: images.length * step, iterations: Infinity, easing: "linear" }
     )
-    observer.observe(track)
-
-    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
-    const updateMotionPreference = () => setReducedMotion(motionQuery.matches)
-    const updatePageVisibility = () =>
-      setPageVisible(document.visibilityState === "visible")
-
-    updateMotionPreference()
-    updatePageVisibility()
-    motionQuery.addEventListener("change", updateMotionPreference)
-    document.addEventListener("visibilitychange", updatePageVisibility)
-
-    return () => {
-      observer.disconnect()
-      motionQuery.removeEventListener("change", updateMotionPreference)
-      document.removeEventListener("visibilitychange", updatePageVisibility)
-    }
+    motion.current = animation
+    return () => animation.cancel()
   }, [])
 
   useEffect(() => {
-    if (paused || !inView || !pageVisible || reducedMotion) return
-
-    const interval = setInterval(() => {
-      const track = trackRef.current
-      if (!track) return
-
-      const firstCard = track.querySelector<HTMLElement>("[data-carousel-card]")
-      if (!firstCard) return
-
-      const gap = 24
-      const distance = firstCard.offsetWidth + gap
-
-      if (
-        track.scrollLeft + track.clientWidth >=
-        track.scrollWidth - distance
-      ) {
-        track.scrollTo({
-          left: 0,
-          behavior: "smooth",
-        })
-      } else {
-        track.scrollBy({
-          left: distance,
-          behavior: "smooth",
-        })
-      }
-    }, 3000)
-
-    return () => clearInterval(interval)
-  }, [paused, inView, pageVisible, reducedMotion])
+    if (paused) motion.current?.pause()
+    else motion.current?.play()
+  }, [paused])
 
   const move = (direction: "left" | "right") => {
-    const track = trackRef.current
-    if (!track) return
-
-    const firstCard = track.querySelector<HTMLElement>("[data-carousel-card]")
-    if (!firstCard) return
-
-    const gap = 24
-    const distance = firstCard.offsetWidth + gap
-
-    track.scrollBy({
-      left: direction === "right" ? distance : -distance,
-      behavior: "smooth",
-    })
+    const animation = motion.current
+    if (!animation) return
+    const duration = images.length * step
+    const offset = direction === "right" ? step : -step
+    animation.currentTime = (Number(animation.currentTime) + offset + duration) % duration
   }
 
   return (
-    <section className="w-full bg-white py-10">
+    <section id="ofertas" className="scroll-mt-44 w-full bg-white py-10">
       <div className="max-w-7xl mx-auto px-6 md:px-8">
-        <div className="flex items-center justify-between mb-6">
+        <div className="flex flex-wrap gap-3 items-center justify-between mb-6">
           <div>
             <p className="text-xs font-medium uppercase tracking-[0.2em] text-[#1D4ED8]">
               Seleção especial
@@ -144,33 +94,42 @@ export default function ImageCarousel() {
           </div>
         </div>
 
-        <div
-          ref={trackRef}
-          className="flex gap-6 overflow-x-auto scroll-smooth snap-x snap-mandatory pb-4"
-          style={{
-            scrollbarWidth: "none",
-            msOverflowStyle: "none",
-          }}
-        >
-          {images.map((image, index) => {
-            const item = typeof image === "string"
-              ? { src: image, alt: `Produto em destaque ${index + 1}`, fit: "cover" }
-              : image
-            return (
-            <div
-              key={item.src}
-              data-carousel-card
-              className="shrink-0 snap-start w-[72vw] sm:w-[42vw] md:w-[28vw] lg:w-[22vw] xl:w-[20vw] aspect-square overflow-hidden rounded-xl bg-neutral-100"
-            >
-              <img
-                src={item.src}
-                alt={item.alt}
-                className={`w-full h-full ${item.fit === "contain" ? "object-contain" : "object-cover"}`}
-                loading={index === 0 ? "eager" : "lazy"}
-                decoding="async"
-              />
-            </div>
-          )})}
+        <div className="overflow-hidden"
+          onTouchStart={event => { touch.current = event.touches[0].clientX }}
+          onTouchEnd={event => {
+            if (touch.current === null) return
+            const delta = event.changedTouches[0].clientX - touch.current
+            if (Math.abs(delta) > 45) move(delta < 0 ? "right" : "left")
+            touch.current = null
+          }}>
+          <div ref={trackRef} className="flex w-max">
+            {[0, 1].map(copy => (
+              <div key={copy} aria-hidden={copy === 1} className="flex gap-6 pr-6">
+                {images.map((item, index) => {
+                  const picture = (
+                    <img src={item.src} alt={item.alt} draggable={false}
+                      className={item.fit === "contain" ? "h-full w-full object-contain" : "h-full w-full object-cover"}
+                      loading={index === 0 ? "eager" : "lazy"} decoding="async" />
+                  )
+                  return (
+                    <div key={item.src} className="aspect-square w-[72vw] max-w-[280px] shrink-0 overflow-hidden rounded-xl bg-neutral-100 sm:w-[42vw] md:w-[28vw] lg:w-[22vw] xl:w-[20vw]">
+                      {item.offer ? (
+                        <a href={"https://wa.me/5584998388771?text=" + encodeURIComponent("Olá! Quero consultar a oferta de " + item.offer)}
+                          className="block h-full" tabIndex={copy ? -1 : 0}
+                          onFocus={event => {
+                            if (!copy && event.currentTarget.matches(":focus-visible") && motion.current) {
+                              if (trackRef.current?.parentElement) trackRef.current.parentElement.scrollLeft = 0
+                              motion.current.currentTime = index * step
+                            }
+                          }}
+                          target="_blank" rel="noopener noreferrer">{picture}</a>
+                      ) : picture}
+                    </div>
+                  )
+                })}
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
