@@ -24,9 +24,13 @@ const PaymentButton: React.FC<PaymentButtonProps> = ({
     !cart.email ||
     (cart.shipping_methods?.length ?? 0) < 1
 
-  const paymentSession = cart.payment_collection?.payment_sessions?.[0]
+  const paymentSession = cart.payment_collection?.payment_sessions?.find(
+    session => ["pending", "authorized", "captured", "requires_more"].includes(session.status)
+  )
 
   switch (true) {
+    case paymentSession?.provider_id === "pp_mercadopago_mercadopago":
+      return <MercadoPagoPaymentButton notReady={notReady} data-testid={dataTestId} />
     case isStripeLike(paymentSession?.provider_id):
       return (
         <StripePaymentButton
@@ -188,6 +192,28 @@ const ManualTestPaymentButton = ({ notReady }: { notReady: boolean }) => {
       />
     </>
   )
+}
+
+const MercadoPagoPaymentButton = ({ notReady, "data-testid": testId }: { notReady: boolean; "data-testid": string }) => {
+  const [submitting, setSubmitting] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const complete = async () => {
+    if (submitting || notReady) return
+    setSubmitting(true)
+    setError(null)
+    try {
+      await placeOrder()
+      setError("O pagamento ainda está pendente. Aguarde a aprovação e tente confirmar novamente.")
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Não foi possível confirmar o pagamento.")
+    } finally { setSubmitting(false) }
+  }
+  return <>
+    <Button disabled={notReady || submitting} isLoading={submitting} onClick={complete} data-testid={testId}>
+      Confirmar pagamento e finalizar pedido
+    </Button>
+    <ErrorMessage error={error} data-testid="mercadopago-payment-error" />
+  </>
 }
 
 export default PaymentButton

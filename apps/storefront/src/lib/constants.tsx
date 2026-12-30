@@ -9,6 +9,10 @@ export const paymentInfoMap: Record<
   string,
   { title: string; icon: React.JSX.Element }
 > = {
+  pp_mercadopago_mercadopago: {
+    title: "Mercado Pago",
+    icon: <CreditCard />,
+  },
   pp_stripe_stripe: {
     title: "Cartão de crédito",
     icon: <CreditCard />,
