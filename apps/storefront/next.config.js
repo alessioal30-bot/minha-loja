@@ -14,6 +14,11 @@ const nextConfig = {
   // Redireciona a raiz que está dando erro diretamente para a sua loja ativa
   async redirects() {
     return [
+      ...["masculino", "feminino", "acessorios"].map(handle => ({
+        source: "/br/categories/" + handle,
+        destination: "/br/categories/ecossistema-moda/" + handle,
+        permanent: false,
+      })),
       {
         source: '/',
         destination: '/store',

@@ -23,6 +23,7 @@ export default async function PaginatedProducts({
   collectionId,
   categoryId,
   productsIds,
+  orderedBrand,
   search,
   countryCode,
   optionValueIds,
@@ -33,6 +34,7 @@ export default async function PaginatedProducts({
   categoryId?: string | string[]
   search?: string
   productsIds?: string[]
+  orderedBrand?: boolean
   countryCode: string
   optionValueIds?: OptionValueIds
 }) {
@@ -50,19 +52,21 @@ export default async function PaginatedProducts({
     queryParams["category_id"] = Array.isArray(categoryId) ? categoryId : [categoryId]
   }
 
+  const sliceBrand = orderedBrand && sortBy === "created_at" && !optionValueIds?.length
   if (productsIds) {
-    queryParams["id"] = productsIds
+    queryParams.id = sliceBrand ? productsIds.slice((page - 1) * PRODUCT_LIMIT, page * PRODUCT_LIMIT) : productsIds
+    if (!queryParams.id.length) return <p>Não há produtos nesta página.</p>
   }
 
   if (sortBy === "created_at") {
     queryParams["order"] = "created_at"
   }
 
-  const [region, result] = await Promise.all([getRegion(countryCode), listProductsWithSort({ page, queryParams, sortBy, countryCode, optionValueIds })]);
-  if (!region) return null;
+  const [region, result] = await Promise.all([getRegion(countryCode), listProductsWithSort({ page: sliceBrand ? 1 : page, queryParams, sortBy, countryCode, optionValueIds })])
+  if (!region) return null
   const { response: { products, count } } = result
 
-  const totalPages = Math.ceil(count / PRODUCT_LIMIT)
+  const totalPages = Math.ceil((sliceBrand && productsIds ? productsIds.length : count) / PRODUCT_LIMIT)
 
   return (
     <>

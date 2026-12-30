@@ -26,13 +26,13 @@ export default async function CategoryTemplate({
   countryCode: string
   optionValueIds?: OptionValueIds
 }) {
-  const pageNumber = page ? parseInt(page) : 1
+  const pageNumber = Math.max(1, parseInt(page || "1", 10) || 1)
   const sort = sortBy || "created_at"
 
   if (!category || !countryCode) notFound()
 
-  const groups = await categoryBrands(category.id, countryCode).catch(() => new Map<string, { name: string, ids: string[] }>())
-  const selected = brand ? groups.get(brand) : undefined
+  const pending = categoryBrands(category.id, countryCode).catch(() => new Map<string, { name: string, ids: string[] }>())
+  const selected = brand ? (await pending).get(brand) : undefined
   const parents = [] as HttpTypes.StoreProductCategory[]
   const visitedParentIds = new Set<string>([category.id])
 
@@ -48,6 +48,8 @@ export default async function CategoryTemplate({
   }
 
   getParents(category)
+  parents.reverse()
+  const handles = [...parents, category].map(item => encodeURIComponent(item.handle))
 
   return (
     <div
@@ -55,35 +57,19 @@ export default async function CategoryTemplate({
       data-testid="category-container"
     >
       <aside className="mb-6 small:mr-6 small:w-56 small:shrink-0">
-        {groups.size > 0 && (
-          <nav aria-label="Marcas" className="mb-6">
-            <h2 className="mb-3 text-lg font-semibold text-[#071d49]">Marcas</h2>
-            <div className="flex flex-wrap gap-2">
-              {[["", "Todas"], ...Array.from(groups, ([key, group]) => [key, group.name]).sort((a, b) => a[1].localeCompare(b[1], "pt-BR"))].map(([key, name]) => {
-                const params = new URLSearchParams({ sortBy: sort })
-                if (key) params.set("marca", key)
-                optionValueIds?.forEach(id => params.append("optionValueIds", id))
-                const active = selected ? brand === key : !key
-                return (
-                  <a key={key} href={"?" + params.toString()} aria-current={active ? "page" : undefined}
-                    className={"rounded-full border px-3 py-2 text-sm " + (active ? "bg-[#071d49] text-white" : "bg-white text-[#071d49]")}>
-                    {name}
-                  </a>
-                )
-              })}
-            </div>
-          </nav>
-        )}
+        <Suspense fallback={<p className="mb-4">Carregando marcas…</p>}>
+          <BrandLinks pending={pending} brand={brand} sort={sort} optionValueIds={optionValueIds} />
+        </Suspense>
         <RefinementList sortBy={sort} data-testid="sort-by-container" hideOptionsPicker />
       </aside>
       <div className="min-w-0 w-full">
         <div className="flex flex-row mb-8 text-2xl-semi gap-4">
           {parents &&
-            parents.map((parent) => (
+            parents.map((parent, index) => (
               <span key={parent.id} className="text-ui-fg-subtle">
                 <LocalizedClientLink
                   className="mr-4 hover:text-black"
-                  href={`/categories/${parent.handle}`}
+                  href={"/categories/" + handles.slice(0, index + 1).join("/")}
                   data-testid="sort-by-link"
                 >
                   {parent.name}
@@ -107,9 +93,9 @@ export default async function CategoryTemplate({
         {category.category_children && (
           <div className="mb-8 text-base-large">
             <ul className="grid grid-cols-1 gap-2">
-              {category.category_children?.map((c) => (
+              {category.category_children?.filter(c => category.handle !== "ecossistema-moda" || !["masculino", "feminino"].includes(c.handle)).map((c) => (
                 <li key={c.id}>
-                  <InteractiveLink href={`/categories/${c.handle}`}>
+                  <InteractiveLink href={"/categories/" + [...handles, encodeURIComponent(c.handle)].join("/")}>
                     {c.name}
                   </InteractiveLink>
                 </li>
@@ -129,11 +115,45 @@ export default async function CategoryTemplate({
             page={pageNumber}
             categoryId={category.id}
             productsIds={selected?.ids}
+            orderedBrand={Boolean(selected)}
             countryCode={countryCode}
             optionValueIds={optionValueIds}
           />
         </Suspense>
       </div>
     </div>
+  )
+}
+
+async function BrandLinks({ pending, brand, sort, optionValueIds }: {
+  pending: ReturnType<typeof categoryBrands>
+  brand?: string
+  sort: SortOptions
+  optionValueIds?: OptionValueIds
+}) {
+  const groups = await pending
+  const selected = brand ? groups.get(brand) : undefined
+  return (
+    <>
+        {groups.size > 0 && (
+          <nav aria-label="Marcas" className="mb-6">
+            <h2 className="mb-3 text-lg font-semibold text-[#071d49]">Marcas</h2>
+            <div className="flex flex-wrap gap-2">
+              {[["", "Todas"], ...Array.from(groups, ([key, group]) => [key, group.name]).sort((a, b) => a[1].localeCompare(b[1], "pt-BR"))].map(([key, name]) => {
+                const params = new URLSearchParams({ sortBy: sort })
+                if (key) params.set("marca", key)
+                optionValueIds?.forEach(id => params.append("optionValueIds", id))
+                const active = selected ? brand === key : !key
+                return (
+                  <a key={key} href={"?" + params.toString()} aria-current={active ? "page" : undefined}
+                    className={"rounded-full border px-3 py-2 text-sm " + (active ? "bg-[#071d49] text-white" : "bg-white text-[#071d49]")}>
+                    {name}
+                  </a>
+                )
+              })}
+            </div>
+          </nav>
+        )}
+    </>
   )
 }

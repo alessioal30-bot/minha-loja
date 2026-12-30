@@ -9,7 +9,7 @@ export async function categoryBrands(categoryId: string, countryCode: string) {
   while (pageParam) {
     const batch: Awaited<ReturnType<typeof listProducts>> = await listProducts({
       countryCode, pageParam,
-      queryParams: { category_id: [categoryId], limit: 100, fields: "id,title,metadata", order: "id" },
+      queryParams: { category_id: [categoryId], limit: 1600, fields: "id,title,metadata", order: "-created_at" },
     })
     for (const product of batch.response.products) {
       const raw = product.metadata?.marca || product.metadata?.brand || product.metadata?.brand_name
