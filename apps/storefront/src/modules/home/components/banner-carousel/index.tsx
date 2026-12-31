@@ -7,15 +7,16 @@ import { brands } from "@modules/home/brands"
 export default function BannerCarousel() {
   const [{ active, previous }, setSlide] = useState({ active: 0, previous: -1 })
   const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
   const brand = brands[active]
 
 useEffect(() => {
-    if (paused) return
+    if (paused || hovered) return
     const timer = window.setInterval(() => {
       if (!document.hidden) setSlide(({ active }) => ({ previous: active, active: (active + 1) % brands.length }))
     }, 2000)
     return () => window.clearInterval(timer)
-  }, [paused])
+  }, [paused, hovered])
 
   function choose(i: number) {
     setSlide({ previous: active, active: (i + brands.length) % brands.length })
@@ -25,6 +26,9 @@ useEffect(() => {
     <section aria-label="Marcas em destaque" className="mx-auto max-w-7xl px-3 sm:px-6">
       <LocalizedClientLink
         href={"/marcas/" + brand.slug}
+        onPointerEnter={(event: React.PointerEvent) => setHovered(event.pointerType === "mouse")}
+        onPointerLeave={() => setHovered(false)}
+        onPointerCancel={() => setHovered(false)}
         prefetch={false}
         aria-label={"Ver " + brand.name}
         className="flex aspect-[2/1] w-full overflow-hidden rounded-2xl bg-[#edf6ff] sm:aspect-[5/2]"

@@ -65,6 +65,7 @@ const images: Card[] = [
 export default function ImageCarousel() {
   const trackRef = useRef<HTMLDivElement>(null)
   const [paused, setPaused] = useState(false)
+  const [hovered, setHovered] = useState(false)
   const motion = useRef<Animation | null>(null)
   const touch = useRef<number | null>(null)
   const step = 3000
@@ -81,9 +82,9 @@ export default function ImageCarousel() {
   }, [])
 
   useEffect(() => {
-    if (paused) motion.current?.pause()
+    if (paused || hovered) motion.current?.pause()
     else motion.current?.play()
-  }, [paused])
+  }, [paused, hovered])
 
   const move = (direction: "left" | "right") => {
     const animation = motion.current
@@ -137,6 +138,9 @@ export default function ImageCarousel() {
         </div>
 
         <div className="overflow-hidden"
+        onPointerEnter={(event: React.PointerEvent) => setHovered(event.pointerType === "mouse")}
+        onPointerLeave={() => setHovered(false)}
+        onPointerCancel={() => setHovered(false)}
           onTouchStart={event => { touch.current = event.touches[0].clientX }}
           onTouchEnd={event => {
             if (touch.current === null) return

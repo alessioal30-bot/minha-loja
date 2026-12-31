@@ -88,6 +88,9 @@ export default function Footer() {
         <style>{`
           @keyframes am-partner-marquee { from { transform: translateX(0); } to { transform: translateX(-25%); } }
           .am-partner-track { animation: am-partner-marquee 12s linear infinite; }
+          @media (hover: hover) and (pointer: fine) {
+            .am-partner-viewport:hover .am-partner-track { animation-play-state: paused; }
+          }
           section:has(.am-partner-pause:checked) .am-partner-track { animation-play-state: paused; }
         `}</style>
       </section>
