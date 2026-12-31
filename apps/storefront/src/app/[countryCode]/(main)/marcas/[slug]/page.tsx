@@ -1,8 +1,32 @@
-import { getCategoryByHandle } from "@lib/data/categories"
+import { listProducts } from "@lib/data/products"
+import { getCategoryByHandle, listCategories } from "@lib/data/categories"
 import { notFound } from "next/navigation"
 import { brands } from "@modules/home/brands"
 import PaginatedProducts from "@modules/store/templates/paginated-products"
 import Link from "@modules/common/components/localized-client-link"
+
+async function mariaRicaIds(countryCode: string) {
+  const categories = await listCategories({ limit: 100, fields: "id,handle" })
+  const categoryIds = categories
+    .filter(item => item.handle.startsWith("moda-intima") || item.handle === "cuecas-adulto")
+    .map(item => item.id)
+  if (!categoryIds.length) return []
+  const ids = new Set<string>()
+  let pageParam: number | null = 1
+  while (pageParam) {
+    const batch: Awaited<ReturnType<typeof listProducts>> = await listProducts({
+      countryCode, pageParam,
+      queryParams: { category_id: categoryIds, fields: "id,handle", limit: 250, order: "id" },
+    })
+    for (const product of batch.response.products) {
+      if (product.handle?.startsWith("maria-rica-") || product.handle?.startsWith("joao-rico-")) {
+        ids.add(product.id)
+      }
+    }
+    pageParam = batch.nextPage
+  }
+  return Array.from(ids)
+}
 
 export default async function BrandPage({ params, searchParams }: {
   params: Promise<{ countryCode: string, slug: string }>
@@ -16,6 +40,7 @@ export default async function BrandPage({ params, searchParams }: {
   const selected = watches && (await searchParams).marca === "orient" ? "Orient" : brand.search
   const category = slug === "nutricao-alimentar" ? "/categories/nutricao-alimentar" : slug === "mary-kay" ? "/categories/cosmeticos" : null
   const nutrition = slug === "nutricao-alimentar" ? await getCategoryByHandle(["nutricao-alimentar"]) : undefined
+  const ids = slug === "maria-rica-joao-rico" ? await mariaRicaIds(countryCode) : undefined
   const message = encodeURIComponent("Olá! Quero conhecer os produtos de " + brand.name + ".")
   return (
     <section className="content-container py-8">
@@ -37,7 +62,8 @@ export default async function BrandPage({ params, searchParams }: {
           ))}
         </nav>
       )}
-      <PaginatedProducts countryCode={countryCode} page={page} sortBy="created_at" categoryId={nutrition?.id} search={nutrition ? undefined : selected} />
+      <PaginatedProducts countryCode={countryCode} page={page} sortBy="created_at" categoryId={nutrition?.id} productsIds={ids} orderedBrand={Boolean(ids)} search={nutrition || ids ? undefined : selected} />
     </section>
   )
 }
+
