@@ -2,20 +2,62 @@
 
 import { useEffect, useRef, useState } from "react"
 
-const images: { src: string, alt: string, fit: string, offer?: string }[] = [
-  { src: "/images/carousel/basica-vinho.webp", alt: "Camiseta básica vinho Schalk", fit: "contain" },
-  { src: "/images/am-shopping/oferta-branca.png", alt: "3 básicas Schalk por R$ 149,90", fit: "contain", offer: "3 básicas Schalk por R$ 149,90" },
-  { src: "/images/am-shopping/oferta-premium.png", alt: "2 camisetas premium Schalk por R$ 150,00", fit: "contain", offer: "2 camisetas premium Schalk por R$ 150,00" },
-  { src: "/images/carousel/basica-amarela.webp", alt: "Camiseta básica amarela Schalk", fit: "contain" },
-  { src: "/images/carousel/crosby-preta.webp", alt: "Camiseta básica preta Crosby", fit: "contain" },
-  { src: "/images/carousel/crosby-coral.webp", alt: "Camiseta feminina coral Crosby", fit: "contain" },
-  { src: "/images/am-shopping/oferta-combinadas.png", alt: "3 básicas Schalk e Crosby por R$ 149,90", fit: "contain", offer: "3 básicas Schalk e Crosby por R$ 149,90" },
+const unit = "R$ 89,00"
+const combo = "R$ 150,00"
+const campaigns = [
+  ["carousel/basica-vinho.webp", "Schalk", "Básica vinho"],
+  ["am-shopping/oferta-branca.png", "Schalk", "Básica branca"],
+  ["am-shopping/oferta-premium.png", "Schalk", "T-shirt Premium"],
+  ["carousel/basica-amarela.webp", "Schalk", "Básica amarela"],
+  ["carousel/crosby-preta.webp", "Crosby", "Básica preta"],
+  ["carousel/crosby-coral.webp", "Crosby", "Básica coral"],
+  ["am-shopping/oferta-combinadas.png", "Schalk e Crosby", "Combine cores e marcas"],
+].map(([path, brand, title]) => {
+  const pack = path.includes("premium") ? "2 T-shirts Premium" : "3 básicas"
+  const offer = pack + " " + brand + " por " + combo + " ou " + unit + " a unidade"
+  return { src: "/images/" + path, alt: title + " · " + offer, offer, pack, brand }
+})
+
+type Card = { src: string, alt: string, offer?: string, pack?: string, brand?: string }
+
+function Campaign({ item }: { item: Card }) {
+  const group = item.src.includes("combinadas")
+  const premium = item.src.includes("premium")
+  const coral = item.src.includes("coral")
+  const wide = group || coral
+  const accent = premium ? "#ffdc57" : "#9ee0ff"
+  return (
+    <span className="relative block h-full overflow-hidden text-white" style={{ containerType: "inline-size", background: "linear-gradient(115deg,#061630,#0a3669)" }}>
+      <span className="relative block overflow-hidden" style={{ height: wide ? "37%" : "60%" }}>
+        <img src={item.src} alt={item.alt} draggable={false} decoding="async"
+          className="absolute top-0 h-auto max-w-none"
+          style={{ width: premium ? "145%" : item.src.includes("vinho") ? "116%" : "100%", left: 0 }} />
+        {premium && (
+          <span className="absolute inset-y-0 flex flex-col justify-center font-bold uppercase"
+            style={{ background: "#141414", width: "44%", right: 0, padding: "4cqw", fontSize: "7cqw", lineHeight: 1.1 }}>
+            {item.brand}
+            <span style={{ fontSize: "4.6cqw", marginTop: "2cqw", color: accent }}>Premium</span>
+          </span>
+        )}
+      </span>
+      <span className="flex flex-col items-center justify-center" style={{ height: wide ? "63%" : "40%", lineHeight: 1.12 }}>
+        {wide && <span style={{ fontSize: "5cqw", marginBottom: "4cqw" }}>{coral ? "Básica feminina coral" : "Combine cores, tamanhos e marcas"}</span>}
+        <span className="font-semibold uppercase" style={{ fontSize: "4.6cqw", letterSpacing: ".07em", color: accent }}>{item.pack} por</span>
+        <strong style={{ fontSize: "12cqw", letterSpacing: "-.04em" }}>{combo}</strong>
+        <span style={{ fontSize: "5.2cqw", marginTop: "1cqw" }}>{unit} a unidade</span>
+      </span>
+    </span>
+  )
+}
+
+const images: Card[] = [
+  ...campaigns,
   ...Array.from({ length: 10 }, (_, index) => {
     const number = String(index + 1).padStart(2, "0")
     return {
       src: `/images/carousel/look_local_${number}_3_quadrado_loja.webp`,
       alt: `Novidade de moda ${index + 1}`,
-      fit: "cover" as const,
+
     }
   }),
 ]
@@ -106,9 +148,9 @@ export default function ImageCarousel() {
             {[0, 1].map(copy => (
               <div key={copy} aria-hidden={copy === 1} className="flex gap-6 pr-6">
                 {images.map((item, index) => {
-                  const picture = (
+                  const picture = item.offer ? <Campaign item={item} /> : (
                     <img src={item.src} alt={item.alt} draggable={false}
-                      className={item.fit === "contain" ? "h-full w-full object-contain" : "h-full w-full object-cover"}
+                      className="h-full w-full object-cover"
                       loading={index === 0 ? "eager" : "lazy"} decoding="async" />
                   )
                   return (
