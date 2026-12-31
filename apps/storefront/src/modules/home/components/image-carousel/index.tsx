@@ -1,5 +1,6 @@
 "use client"
 
+import Link from "@modules/common/components/localized-client-link"
 import { useEffect, useRef, useState } from "react"
 
 const unit = "R$ 89,00"
@@ -152,6 +153,11 @@ export default function ImageCarousel() {
             {[0, 1].map(copy => (
               <div key={copy} aria-hidden={copy === 1} className="flex gap-6 pr-6">
                 {images.map((item, index) => {
+                  const destination = item.offer
+                    ? "/marcas/schalk?oferta=" + (item.src.includes("premium") ? "premium" : "basicas")
+                    : item.src.includes("look_local_01_") ? "/products/meta-camiseta-basica-masculina-simbolo-boneco-preto"
+                    : item.src.includes("look_local_07_") ? "/products/moda-masculina-camiseta-basica"
+                    : "/categories/ecossistema-moda"
                   const picture = item.offer ? <Campaign item={item} /> : (
                     <img src={item.src} alt={item.alt} draggable={false}
                       className="h-full w-full object-cover"
@@ -159,17 +165,15 @@ export default function ImageCarousel() {
                   )
                   return (
                     <div key={item.src} className="aspect-square w-[72vw] max-w-[280px] shrink-0 overflow-hidden rounded-xl bg-neutral-100 sm:w-[42vw] md:w-[28vw] lg:w-[22vw] xl:w-[20vw]">
-                      {item.offer ? (
-                        <a href={"https://wa.me/5584998388771?text=" + encodeURIComponent("Olá! Quero consultar a oferta de " + item.offer)}
+                      <Link href={destination} prefetch={false}
                           className="block h-full" tabIndex={copy ? -1 : 0}
-                          onFocus={event => {
+                          onFocus={(event: React.FocusEvent<HTMLAnchorElement>) => {
                             if (!copy && event.currentTarget.matches(":focus-visible") && motion.current) {
                               if (trackRef.current?.parentElement) trackRef.current.parentElement.scrollLeft = 0
                               motion.current.currentTime = index * step
                             }
                           }}
-                          target="_blank" rel="noopener noreferrer">{picture}</a>
-                      ) : picture}
+                          >{picture}</Link>
                     </div>
                   )
                 })}

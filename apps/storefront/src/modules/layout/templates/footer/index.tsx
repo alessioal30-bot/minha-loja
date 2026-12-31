@@ -77,9 +77,14 @@ export default function Footer() {
                   ["portal-do-vale.jpg", "Portal do Vale"],
                   ["schalk-jucurutu.jpg", "Schalk Jucurutu"],
                 ].map(([file, partner]) => (
-                  <div key={file} className="flex h-16 w-32 shrink-0 items-center justify-center rounded border border-slate-700 bg-white px-3 py-2">
+                  <a key={file} tabIndex={copy ? -1 : 0} href={
+                    file === "crosby.jpg" ? "/br/marcas/crosby" :
+                    file === "mary-kay.jpg" ? "/br/marcas/mary-kay" :
+                    file === "schalk-jucurutu.jpg" ? "/br/marcas/schalk" :
+                    "https://wa.me/5584998388771?text=" + encodeURIComponent("Olá! Quero conhecer os produtos de " + partner)
+                  } className="flex h-16 w-32 shrink-0 items-center justify-center rounded border border-slate-700 bg-white px-3 py-2">
                     <img src={`/images/patrocinadores/${file}`} alt={partner} loading="lazy" decoding="async" className="max-h-full max-w-full object-contain" />
-                  </div>
+                  </a>
                 ))}
               </div>
             ))}
