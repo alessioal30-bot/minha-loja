@@ -10,13 +10,13 @@ export default function SizeStock({ handle, variants }: {
   handle?: string | null
   variants?: SizeVariant[] | null
 }) {
-  if (!handle || !/^(missis-moda|maria-rica|joao-rico)-/.test(handle)) return null
+  if (!handle || !/^(missis-moda|maria-rica|joao-rico|moda|camiseta|camisa|casaco|cal[cç]a|bermuda|polo|cueca|short|t-shirt|crosby|meta-(?:(?:schalk|crosby)-)?(?:camisetas?|camisa|bermuda|cal[cç]a|casaco|short|polo|t-shirt|kit-3-camisetas))-/.test(handle)) return null
   const rank = (label: string) => order.includes(label) ? order.indexOf(label) : 100
   const sizes = [...(variants ?? [])].sort((a, b) =>
     rank(a.title ?? "") - rank(b.title ?? "") || (a.title ?? "").localeCompare(b.title ?? "", "pt-BR", { numeric: true }))
   if (!sizes.length) return <p className="text-xs text-slate-600">Consultar disponibilidade</p>
   return (
-    <ul aria-label="Estoque por tamanho" className="my-2 flex flex-wrap gap-1 text-xs">
+    <ul aria-label="Estoque por tamanho" className="my-2 flex max-h-36 flex-wrap gap-1 overflow-y-auto text-xs">
       {sizes.map((variant, index) => {
         const quantity = variant.manage_inventory && typeof variant.inventory_quantity === "number"
           ? Math.max(0, variant.inventory_quantity) : null
