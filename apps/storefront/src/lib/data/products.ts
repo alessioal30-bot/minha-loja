@@ -56,9 +56,10 @@ export const listProducts = async ({
     ...(await getAuthHeaders()),
   }
 
+  const stockHandle = typeof queryParams?.handle === "string" && /^(missis-moda|maria-rica|joao-rico)-/.test(queryParams.handle)
   const next = {
     ...(await getCacheOptions("products")),
-    ...(queryParams?.category_id?.length ? { revalidate: 60 } : {}),
+    ...(stockHandle || queryParams?.id?.length || queryParams?.q === "Missis" ? { revalidate: 30 } : queryParams?.category_id?.length ? { revalidate: 60 } : {}),
   }
 
   return sdk.client

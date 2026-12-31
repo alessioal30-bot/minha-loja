@@ -1,3 +1,4 @@
+import SizeStock from "@modules/products/components/size-stock"
 import { isQuoteOnly } from "@lib/util/quote-only"
 import Contact from "@modules/products/components/product-preview/contact"
 import React, { Suspense } from "react"
@@ -39,6 +40,7 @@ const ProductTemplate: React.FC<ProductTemplateProps> = ({
       >
         <div className="flex flex-col small:sticky small:top-48 small:py-0 small:max-w-[300px] w-full py-8 gap-y-6">
           <ProductInfo product={product} />
+          <SizeStock handle={product.handle} variants={product.variants} />
           <ProductTabs product={product} />
         </div>
         <div className="block w-full relative">

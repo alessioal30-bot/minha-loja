@@ -33,6 +33,14 @@ export default async function CategoryTemplate({
 
   const pending = categoryBrands(category.id, countryCode).catch(() => new Map<string, { name: string, ids: string[] }>())
   const selected = brand ? (await pending).get(brand) : undefined
+  const hiddenChildren: Record<string, string[]> = {
+    "ecossistema-moda": ["masculino", "feminino", "acessorios", "moda-intima"],
+    masculino: ["casacos-masculinos", "acessorios-masculinos", "calcados-masculinos"],
+  }
+  const children = category.category_children?.filter(child => {
+    if (category.handle === "feminino" && /^(vestidos?|saias?|acessórios?|calçados?|blusas?)$/i.test(child.name.trim())) return false
+    return !hiddenChildren[category.handle]?.includes(child.handle)
+  })
   const parents = [] as HttpTypes.StoreProductCategory[]
   const visitedParentIds = new Set<string>([category.id])
 
@@ -90,10 +98,10 @@ export default async function CategoryTemplate({
             <p>{category.description}</p>
           </div>
         )}
-        {category.category_children && (
+        {children && children.length > 0 && (
           <div className="mb-8 text-base-large">
             <ul className="grid grid-cols-1 gap-2">
-              {category.category_children?.filter(c => category.handle !== "ecossistema-moda" || !["masculino", "feminino"].includes(c.handle)).map((c) => (
+              {children.map((c) => (
                 <li key={c.id}>
                   <InteractiveLink href={"/categories/" + [...handles, encodeURIComponent(c.handle)].join("/")}>
                     {c.name}

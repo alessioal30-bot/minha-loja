@@ -1,3 +1,7 @@
+import SizeStock from "@modules/products/components/size-stock"
+import { sdk } from "@lib/config"
+import { getRegion } from "@lib/data/regions"
+import type { HttpTypes } from "@medusajs/types"
 const products = [
   {
     "name": "Calça marry poliamida",
@@ -538,7 +542,27 @@ import LocalizedClientLink from "@modules/common/components/localized-client-lin
 
 const imageRows = [5, 5, 5, 4]
 
-export default function ModaIntimaPage() {
+export default async function ModaIntimaPage({ params }: { params: Promise<{ countryCode: string }> }) {
+  const { countryCode } = await params
+  const stock = new Map<string, HttpTypes.StoreProduct["variants"]>()
+  try {
+    const region = await getRegion(countryCode)
+    if (region) {
+      const result = await sdk.client.fetch<{ products: HttpTypes.StoreProduct[] }>("/store/products", {
+        query: {
+          handle: products.map(product => "missis-moda-" + product.ref),
+          limit: 100,
+          region_id: region.id,
+          fields: "id,handle,variants.id,variants.title,variants.manage_inventory,+variants.inventory_quantity",
+        },
+        cache: "force-cache",
+        next: { revalidate: 30 },
+      })
+      for (const item of result.products) stock.set(item.handle, item.variants)
+    }
+  } catch {
+    console.warn("Estoque da Missis indisponível")
+  }
   return (
     <main className="content-container py-10">
       <header className="mb-8">
@@ -568,7 +592,7 @@ export default function ModaIntimaPage() {
               <div className="space-y-2 p-3 sm:p-4">
                 <h2 className="font-semibold leading-snug text-slate-900"><LocalizedClientLink href={href} prefetch={false}>{product.name}</LocalizedClientLink></h2>
                 <p className="text-sm text-slate-600">Ref. {product.ref}</p>
-                <p className="text-sm text-slate-600">Tamanhos: {product.sizes}</p>
+                <SizeStock handle={handle} variants={stock.get(handle)} />
                 <div className="flex flex-wrap items-center justify-between gap-1">
                   <LocalizedClientLink href={href} prefetch={false} className="font-bold text-slate-900 sm:text-lg">R$ {product.price}</LocalizedClientLink>
                   <Contact title={product.name + " – ref. " + product.ref} handle={handle} />
