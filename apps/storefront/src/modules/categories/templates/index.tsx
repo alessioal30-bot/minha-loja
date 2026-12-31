@@ -31,7 +31,12 @@ export default async function CategoryTemplate({
 
   if (!category || !countryCode) notFound()
 
-  const pending = categoryBrands(category.id, countryCode).catch(() => new Map<string, { name: string, ids: string[] }>())
+  const fashionIds: string[] | undefined = category.handle === "ecossistema-moda" ? [] : undefined
+  const pending = categoryBrands(category.id, countryCode, fashionIds).catch(error => {
+    if (fashionIds) throw error
+    return new Map<string, { name: string, ids: string[] }>()
+  })
+  if (fashionIds) await pending
   const selected = brand ? (await pending).get(brand) : undefined
   const hiddenChildren: Record<string, string[]> = {
     "ecossistema-moda": ["masculino", "feminino", "acessorios", "moda-intima"],
@@ -122,8 +127,8 @@ export default async function CategoryTemplate({
             sortBy={sort}
             page={pageNumber}
             categoryId={category.id}
-            productsIds={selected?.ids}
-            orderedBrand={Boolean(selected)}
+            productsIds={selected?.ids ?? fashionIds}
+            orderedBrand={Boolean(selected || fashionIds)}
             countryCode={countryCode}
             optionValueIds={optionValueIds}
           />

@@ -7,23 +7,17 @@ import { brands } from "@modules/home/brands"
 export default function BannerCarousel() {
   const [{ active, previous }, setSlide] = useState({ active: 0, previous: -1 })
   const [paused, setPaused] = useState(false)
-  const [hover, setHover] = useState(false)
   const brand = brands[active]
 
-  useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setPaused(true)
-  }, [])
-
-  useEffect(() => {
-    if (paused || hover) return
+useEffect(() => {
+    if (paused) return
     const timer = window.setInterval(() => {
       if (!document.hidden) setSlide(({ active }) => ({ previous: active, active: (active + 1) % brands.length }))
     }, 2000)
     return () => window.clearInterval(timer)
-  }, [paused, hover])
+  }, [paused])
 
   function choose(i: number) {
-    setPaused(true)
     setSlide({ previous: active, active: (i + brands.length) % brands.length })
   }
 
@@ -33,9 +27,6 @@ export default function BannerCarousel() {
         href={"/marcas/" + brand.slug}
         prefetch={false}
         aria-label={"Ver " + brand.name}
-        onFocus={() => setPaused(true)}
-        onPointerEnter={(event: React.PointerEvent) => setHover(event.pointerType === "mouse")}
-        onPointerLeave={() => setHover(false)}
         className="flex aspect-[2/1] w-full overflow-hidden rounded-2xl bg-[#edf6ff] sm:aspect-[5/2]"
       >
         <span key={active} className={previous < 0 ? "block h-full w-full" : "am-slide"}>

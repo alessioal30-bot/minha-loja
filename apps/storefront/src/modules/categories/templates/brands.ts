@@ -3,15 +3,19 @@ import { listProducts } from "@lib/data/products"
 const known = ["Max Titanium", "Schalk", "Crosby", "Technos", "Orient", "Mary Kay", "Missis Moda", "Maria Rica", "João Rico", "3 Altos"]
 const normalize = (value: string) => value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, " ").trim()
 
-export async function categoryBrands(categoryId: string, countryCode: string) {
+export async function categoryBrands(categoryId: string, countryCode: string, fashionIds?: string[]) {
   const groups = new Map<string, { name: string, ids: string[] }>()
   let pageParam: number | null = 1
   while (pageParam) {
     const batch: Awaited<ReturnType<typeof listProducts>> = await listProducts({
       countryCode, pageParam,
-      queryParams: { category_id: [categoryId], limit: 1600, fields: "id,title,metadata", order: "-created_at" },
+      queryParams: { category_id: [categoryId], limit: 1600, fields: "id,title,handle,metadata", order: "-created_at" },
     })
     for (const product of batch.response.products) {
+      if (fashionIds) {
+        if (/^relogio-/.test(product.handle ?? "") || /^relogio /.test(normalize(product.title))) continue
+        fashionIds.push(product.id)
+      }
       const raw = product.metadata?.marca || product.metadata?.brand || product.metadata?.brand_name
       const title = " " + normalize(product.title) + " "
       const name = typeof raw === "string" && raw.trim() ? raw.trim() :
