@@ -533,10 +533,10 @@ const products = [
   }
 ] as const
 
+import Contact from "@modules/products/components/product-preview/contact"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
 
 const imageRows = [5, 5, 5, 4]
-const phone = "5584998388771"
 
 export default function ModaIntimaPage() {
   return (
@@ -548,8 +548,8 @@ export default function ModaIntimaPage() {
         <p className="mt-2 text-sm text-slate-500">Valores e tamanhos transcritos do catálogo varejo enviado.</p>
       </header>
       <nav aria-label="Marcas de moda íntima" className="mb-8 flex flex-wrap gap-3 rounded-xl border border-slate-200 p-4">
-        <span className="rounded-full bg-blue-700 px-4 py-2 text-sm font-semibold text-white">Missis Moda</span>
-        <LocalizedClientLink href="/categories/ecossistema-moda" className="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:border-blue-600">Maria Rica</LocalizedClientLink>
+        <LocalizedClientLink href="/marcas/missis-moda" prefetch={false} className="rounded-full bg-blue-700 px-4 py-2 text-sm font-semibold text-white">Missis Moda</LocalizedClientLink>
+        <LocalizedClientLink href="/marcas/maria-rica-joao-rico" className="rounded-full border border-slate-300 px-4 py-2 text-sm font-medium text-slate-700 hover:border-blue-600">Maria Rica</LocalizedClientLink>
       </nav>
       <section aria-label="Produtos Missis Moda" className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">
         {products.map((product) => {
@@ -558,17 +558,22 @@ export default function ModaIntimaPage() {
           const row = Math.floor(pos / 4)
           const col = pos % 4
           const image = "/images/missis-moda/sheet-" + String(sheet).padStart(2, "0") + ".webp"
-          const message = encodeURIComponent("Olá! Tenho interesse em " + product.name + ", ref. " + product.ref + ". Pode confirmar cores e disponibilidade?")
+          const handle = "missis-moda-" + product.ref
+          const href = "/products/" + handle
           return (
             <article key={product.ref} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-              <div role="img" aria-label={"Foto de " + product.name + "; confira as cores visíveis na imagem"} className="aspect-[4/5] bg-no-repeat" style={{ backgroundImage: "url(" + image + ")", backgroundSize: "400% " + imageRows[sheet - 1] * 100 + "%", backgroundPosition: (col / 3 * 100) + "% " + (row / (imageRows[sheet - 1] - 1) * 100) + "%" }} />
+              <LocalizedClientLink href={href} prefetch={false} className="block">
+                <div role="img" aria-label={"Foto de " + product.name + "; confira as cores visíveis na imagem"} className="aspect-[4/5] bg-no-repeat" style={{ backgroundImage: "url(" + image + ")", backgroundSize: "400% " + imageRows[sheet - 1] * 100 + "%", backgroundPosition: (col / 3 * 100) + "% " + (row / (imageRows[sheet - 1] - 1) * 100) + "%" }} />
+              </LocalizedClientLink>
               <div className="space-y-2 p-3 sm:p-4">
-                <h2 className="font-semibold leading-snug text-slate-900">{product.name}</h2>
+                <h2 className="font-semibold leading-snug text-slate-900"><LocalizedClientLink href={href} prefetch={false}>{product.name}</LocalizedClientLink></h2>
                 <p className="text-sm text-slate-600">Ref. {product.ref}</p>
                 <p className="text-sm text-slate-600">Tamanhos: {product.sizes}</p>
-                <p className="text-lg font-bold text-slate-900">R$ {product.price}</p>
+                <div className="flex flex-wrap items-center justify-between gap-1">
+                  <LocalizedClientLink href={href} prefetch={false} className="font-bold text-slate-900 sm:text-lg">R$ {product.price}</LocalizedClientLink>
+                  <Contact title={product.name + " – ref. " + product.ref} handle={handle} />
+                </div>
                 <p className="text-xs text-slate-500">Cores conforme foto; confirme disponibilidade.</p>
-                <a href={"https://wa.me/" + phone + "?text=" + message} target="_blank" rel="noreferrer" className="inline-flex rounded-lg bg-green-700 px-3 py-2 text-sm font-semibold text-white hover:bg-green-800">Consultar no WhatsApp</a>
               </div>
             </article>
           )
