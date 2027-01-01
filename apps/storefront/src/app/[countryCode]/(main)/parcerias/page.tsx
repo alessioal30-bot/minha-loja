@@ -29,6 +29,13 @@ export default function PartnershipsPage() {
           </article>
         ))}
       </section>
+      <section className="mt-8 rounded-2xl border border-gray-200 p-6" aria-label="Ofertas de afiliados">
+        <p className="text-sm font-semibold">Publicidade — afiliados</p>
+        <h2 className="mt-2 text-xl font-bold">Ofertas da Amazon</h2>
+        <p className="mt-3">Conheça produtos de outras lojas. As compras são concluídas no site parceiro.</p>
+        <a href="parcerias/amazon" className="mt-5 inline-block rounded-full bg-[#005f73] px-5 py-3 font-semibold text-white">Conhecer ofertas da Amazon</a>
+        <p className="mt-3 text-sm">Como associado da Amazon, eu recebo por compras qualificadas.</p>
+      </section>
       <p className="mt-8 text-sm">As propostas estão sujeitas à análise e à formalização de condições comerciais. Nenhuma contratação é realizada nesta página.</p>
     </main>
   )
