@@ -1,5 +1,7 @@
 "use client"
 
+import ShippingEstimate from "@modules/common/components/shipping-estimate"
+
 import { addToCart } from "@lib/data/cart"
 import { useIntersection } from "@lib/hooks/use-in-view"
 import { HttpTypes } from "@medusajs/types"
@@ -182,6 +184,9 @@ export default function ProductActions({
             ? "Sem estoque"
             : "Adicionar ao carrinho"}
         </Button>
+        {!disabled && (
+          <ShippingEstimate key={selectedVariant?.id ?? "none"} product variant={inStock && isValidVariant ? selectedVariant?.id : undefined} />
+        )}
         <MobileActions
           product={product}
           variant={selectedVariant}

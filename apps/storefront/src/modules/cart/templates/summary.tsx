@@ -1,5 +1,7 @@
 "use client"
 
+import ShippingEstimate from "@modules/common/components/shipping-estimate"
+
 import { Button, Heading } from "@modules/common/components/ui"
 
 import CartTotals from "@modules/common/components/cart-totals"
@@ -33,6 +35,7 @@ const Summary = ({ cart }: SummaryProps) => {
       <DiscountCode cart={cart} />
       <Divider />
       <CartTotals totals={cart} />
+      <ShippingEstimate key={JSON.stringify([cart.id, cart.item_total, cart.items?.map(i => [i.variant_id, i.quantity])])} />
       <LocalizedClientLink
         href={"/checkout?step=" + step}
         data-testid="checkout-button"
