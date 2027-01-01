@@ -28,13 +28,13 @@ function Campaign({ item }: { item: Card }) {
   const wide = group || coral
   const accent = premium ? "#ffdc57" : "#9ee0ff"
   return (
-    <span className="relative block h-full overflow-hidden text-white" style={{ containerType: "inline-size", background: "linear-gradient(115deg,#061630,#0a3669)" }}>
+    <span className="relative block h-full overflow-hidden bg-white text-[#0A192F]" style={{ containerType: "inline-size" }}>
       <span className="relative block overflow-hidden" style={{ height: wide ? "37%" : "60%" }}>
         <img src={item.src} alt={item.alt} draggable={false} decoding="async"
           className="absolute top-0 h-auto max-w-none"
           style={{ width: premium ? "145%" : item.src.includes("vinho") ? "116%" : "100%", left: 0 }} />
         {premium && (
-          <span className="absolute inset-y-0 flex flex-col justify-center font-bold uppercase"
+          <span className="absolute inset-y-0 text-white flex flex-col justify-center font-bold uppercase"
             style={{ background: "#141414", width: "44%", right: 0, padding: "4cqw", fontSize: "7cqw", lineHeight: 1.1 }}>
             {item.brand}
             <span style={{ fontSize: "4.6cqw", marginTop: "2cqw", color: accent }}>Premium</span>
@@ -43,7 +43,7 @@ function Campaign({ item }: { item: Card }) {
       </span>
       <span className="flex flex-col items-center justify-center" style={{ height: wide ? "63%" : "40%", lineHeight: 1.12 }}>
         {wide && <span style={{ fontSize: "5cqw", marginBottom: "4cqw" }}>{coral ? "Básica feminina coral" : "Combine cores, tamanhos e marcas"}</span>}
-        <span className="font-semibold uppercase" style={{ fontSize: "4.6cqw", letterSpacing: ".07em", color: accent }}>{item.pack} por</span>
+        <span className="font-semibold uppercase" style={{ fontSize: "4.6cqw", letterSpacing: ".07em", color: "#344054" }}>{item.pack} por</span>
         <strong style={{ fontSize: "12cqw", letterSpacing: "-.04em" }}>{combo}</strong>
         <span style={{ fontSize: "5.2cqw", marginTop: "1cqw" }}>{unit} a unidade</span>
       </span>
