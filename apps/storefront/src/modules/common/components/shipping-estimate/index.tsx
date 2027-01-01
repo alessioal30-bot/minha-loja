@@ -1,7 +1,7 @@
 "use client"
 
 import { useState } from "react"
-import { quoteShipping } from "./action"
+import { quoteShipping, refreshLowerPrice } from "./action"
 import type { Estimate } from "./estimate"
 
 const money = (value: number) => value.toLocaleString("pt-BR", { style: "currency", currency: "BRL" })
@@ -11,6 +11,7 @@ export default function ShippingEstimate({ variant, product = false }: { variant
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState("")
   const [result, setResult] = useState<Estimate>()
+  const [offer, setOffer] = useState<{ line: string, previous: number, lower: number }>()
   const rows = result?.deliveries ?? []
   const fastest = Math.min(...rows.map(d => d.days ?? Infinity))
   const valid = /^(?!00)\d{8}$/.test(cep)
@@ -21,12 +22,17 @@ export default function ShippingEstimate({ variant, product = false }: { variant
       setError("Informe um CEP válido com 8 dígitos.")
       return
     }
+    setOffer(undefined)
     setError("")
     setResult(undefined)
     setBusy(true)
     try {
       const data = await quoteShipping(cep, variant)
-      if ("error" in data) setError(data.error)
+      if ("error" in data) {
+        if (data.line && data.lower && data.previous) {
+          setOffer({ line: data.line, lower: data.lower, previous: data.previous })
+        } else setError(data.error)
+      }
       else setResult(data)
     } catch {
       setError("Sem resposta. Tente novamente ou consulte no checkout.")
@@ -46,6 +52,7 @@ export default function ShippingEstimate({ variant, product = false }: { variant
               className="min-w-0 flex-1 rounded-lg border border-blue-200 bg-white px-2 py-2 text-base"
               disabled={busy} value={cep.replace(/^(\d{5})(\d+)/, "$1-$2")}
               onChange={e => {
+                setOffer(undefined)
                 setCep(e.target.value.replace(/\D/g, "").slice(0, 8))
                 setResult(undefined)
                 setError("")
@@ -62,6 +69,23 @@ export default function ShippingEstimate({ variant, product = false }: { variant
             </button>
           </div>
           <div aria-live="polite">
+            {offer && <div className="mt-2">
+              <p>O preço baixou de {money(offer.previous)} para {money(offer.lower)}. Atualize o carrinho para calcular o frete.</p>
+              <button type="button" disabled={busy} className="mt-2 rounded-lg bg-[#003dcc] px-3 py-2 text-white" onClick={async () => {
+                setBusy(true)
+                try {
+                  if (await refreshLowerPrice(offer.line, offer.previous, offer.lower)) {
+                    window.location.reload()
+                    return
+                  }
+                } catch {
+                  // Keep the cart visible if the server cannot confirm the change.
+                }
+                setError("Confira o carrinho e tente novamente.")
+                setOffer(undefined)
+                setBusy(false)
+              }}>Atualizar preço</button>
+            </div>}
             {error && <p className="mt-2 text-red-800">{error}</p>}
             {result && (
               <div className="mt-3 space-y-2">

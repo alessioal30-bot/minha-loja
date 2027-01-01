@@ -5,17 +5,22 @@ import { getCartId, getAuthHeaders } from "@lib/data/cookies"
 import { getRegion } from "@lib/data/regions"
 import { deliveryDays, estimate, type Delivery, type Estimate } from "./estimate"
 
-type Line = { variant_id: string, quantity: number }
+type Line = { id?: string, product_id?: string, is_custom_price?: boolean, unit_price?: number, variant_id: string, quantity: number }
 type Cart = {
   id: string
   region_id: string
   currency_code: string
   item_total: number
   items: Line[]
+  payment_collection?: unknown
+  completed_at?: string
+  customer_id?: string
+  discount_total?: number
+  shipping_methods?: unknown[]
   promotions?: { code?: string }[]
 }
 type Option = { id: string, name: string, price_type: string, amount?: number }
-type Result = { error: string } | Estimate
+type Result = { error: string, lower?: number, line?: string, previous?: number } | Estimate
 const unavailable = { error: "Não foi possível cotar agora. Confira o CEP ou tente novamente no checkout." }
 const cache = new Map<string, { until: number, result: Promise<Result> }>()
 let active = 0
@@ -37,6 +42,11 @@ async function calculate(cep: string, region: string, items: Line[], original?: 
   })
   if (cart.currency_code !== "brl" || !Number.isFinite(cart.item_total) || cart.item_total < 0) return unavailable
   if (original && Math.round(100 * original.item_total) !== Math.round(100 * cart.item_total)) {
+    const line = original.items[0]
+    if (eligible(original) && cart.discount_total === 0 && cart.items?.length === 1 && cart.items[0].quantity === 1 && cart.items[0].variant_id === line.variant_id &&
+        cart.item_total > 0 && cart.item_total < original.item_total) {
+      return { error: "O preço desta peça baixou.", previous: original.item_total, lower: cart.item_total, line: line.id }
+    }
     return { error: "Para considerar os descontos do seu carrinho, consulte a entrega no checkout." }
   }
   const { shipping_options: options } = await sdk.client.fetch<{ shipping_options: Option[] }>(
@@ -79,7 +89,7 @@ export async function quoteShipping(cep: string, variant?: string): Promise<Resu
       if (!id || !/^cart_[a-zA-Z0-9_-]+$/.test(id)) return unavailable
       cart = (await sdk.client.fetch<{ cart: Cart }>("/store/carts/" + id, {
         headers: await getAuthHeaders(),
-        query: { fields: "id,region_id,currency_code,item_total,*items,*promotions" },
+        query: { fields: "id,region_id,currency_code,item_total,discount_total,completed_at,customer_id,*payment_collection,*shipping_methods,*items,*promotions" },
         cache: "no-store"
       })).cart
       region = cart.region_id
@@ -103,5 +113,42 @@ export async function quoteShipping(cep: string, variant?: string): Promise<Resu
     return answer
   } catch {
     return unavailable
+  }
+}
+
+function eligible(cart: Cart) {
+  const line = cart.items?.[0]
+  return cart.currency_code === "brl" && !cart.completed_at && !cart.customer_id &&
+    !cart.payment_collection && !cart.shipping_methods?.length && !cart.promotions?.length &&
+    cart.discount_total === 0 && cart.items?.length === 1 && line?.quantity === 1 &&
+    line.is_custom_price === false && line.unit_price === cart.item_total && !!line.id
+}
+
+export async function refreshLowerPrice(lineId: string, previous: number, lower: number) {
+  try {
+    const id = await getCartId()
+    if (!id || !/^cart_[a-zA-Z0-9_-]+$/.test(id) || !(lower > 0 && lower < previous)) return false
+    const headers = await getAuthHeaders()
+    const path = "/store/carts/" + id
+    const { cart } = await sdk.client.fetch<{ cart: Cart }>(path, {
+      headers, query: { fields: "id,region_id,currency_code,item_total,discount_total,completed_at,customer_id,*payment_collection,*shipping_methods,*items,*promotions" }, cache: "no-store"
+    })
+    if (!eligible(cart) || cart.item_total !== previous || cart.items[0].id !== lineId) return false
+    const item = cart.items[0]
+    if (!item.product_id) return false
+    const { products } = await sdk.client.fetch<{ products: { variants: {
+      id: string, calculated_price?: { calculated_amount?: number }
+    }[] }[] }>("/store/products", {
+      headers, cache: "no-store",
+      query: { id: item.product_id, region_id: cart.region_id, fields: "*variants.calculated_price" }
+    })
+    const price = products[0]?.variants.find(v => v.id === item.variant_id)?.calculated_price?.calculated_amount
+    if (price !== lower) return false
+    const updated = await sdk.client.fetch<{ cart: Cart }>(path + "/line-items/" + lineId, {
+      method: "POST", headers, body: { quantity: item.quantity }, cache: "no-store"
+    })
+    return updated.cart.item_total === lower && updated.cart.items[0]?.id === lineId
+  } catch {
+    return false
   }
 }
