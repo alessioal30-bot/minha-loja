@@ -1,3 +1,4 @@
+import PartnerRail from "./partner-rail"
 import CategoryHighlights from "@modules/home/components/category-highlights"
 import BannerCarousel from "@modules/home/components/banner-carousel"
 import ImageCarousel from "@modules/home/components/image-carousel"
@@ -68,6 +69,7 @@ export default async function Home({ params }: { params: Promise<{ countryCode: 
       </section>
       <CategoryHighlights />
       <ImageCarousel />
+      <PartnerRail />
       <a href={"https://wa.me/5584998388771?text=" + encodeURIComponent("Olá, AM Multimarcas! Preciso de ajuda com uma compra.")}
         target="_blank" rel="noopener noreferrer" aria-label="Falar com a AM Multimarcas pelo WhatsApp"
         className="fixed bottom-[calc(5.5rem+env(safe-area-inset-bottom))] right-4 z-30 grid h-14 w-14 place-items-center rounded-full border-2 border-white text-white transition hover:scale-105 md:bottom-6 md:right-6"
