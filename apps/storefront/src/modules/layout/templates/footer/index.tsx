@@ -20,6 +20,7 @@ export default function Footer() {
           <h2 className="mb-4 text-sm font-semibold uppercase tracking-wider">Navegue</h2>
           <ul className="flex flex-col gap-3">
             <li><LocalizedClientLink href="/store" className={linkClass}>Todos os produtos</LocalizedClientLink></li>
+            <li><LocalizedClientLink href="/parcerias" className={linkClass}>Central de Parcerias</LocalizedClientLink></li>
             <li><LocalizedClientLink href="/store/farmaceuticos" className={linkClass}>Farmacêuticos</LocalizedClientLink></li>
             <li><LocalizedClientLink href="/store/cosmeticos" className={linkClass}>Cosméticos</LocalizedClientLink></li>
             <li><LocalizedClientLink href="/categories/nutricao-alimentar" className={linkClass}>Nutrição Alimentar</LocalizedClientLink></li>
