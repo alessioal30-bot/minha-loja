@@ -69,14 +69,14 @@ const products = [
   {
     "name": "Calça cós em cotton",
     "ref": "507",
-    "price": "24,66",
+    "price": "25,66",
     "sizes": "P, M, G, GG",
     "index": 9
   },
   {
     "name": "Calça Liebe poliamida",
     "ref": "539",
-    "price": "24,20",
+    "price": "26,20",
     "sizes": "P, M, G, GG",
     "index": 10
   },
@@ -146,7 +146,7 @@ const products = [
   {
     "name": "Sutiã TQC duplo",
     "ref": "13192",
-    "price": "118,80",
+    "price": "88,80",
     "sizes": "M, G, GG",
     "index": 20
   },
@@ -223,14 +223,14 @@ const products = [
   {
     "name": "Conjunto tradicional",
     "ref": "300016",
-    "price": "97,40",
+    "price": "96,76",
     "sizes": "P, M, G, GG",
     "index": 31
   },
   {
     "name": "Conjunto meia taça",
     "ref": "300015",
-    "price": "116,00",
+    "price": "96,00",
     "sizes": "P, M, G, GG",
     "index": 32
   },
@@ -244,7 +244,7 @@ const products = [
   {
     "name": "Conjunto 1901",
     "ref": "1901",
-    "price": "90,00",
+    "price": "89,00",
     "sizes": "P, M, G, GG",
     "index": 34
   },
@@ -307,7 +307,7 @@ const products = [
   {
     "name": "Pijama masculino adulto",
     "ref": "720",
-    "price": "84,00",
+    "price": "86,40",
     "sizes": "P, M, G, GG",
     "index": 43
   },
@@ -475,21 +475,21 @@ const products = [
   {
     "name": "Calça infantil cotton",
     "ref": "212",
-    "price": "12,90",
+    "price": "13,20",
     "sizes": "P, M, G, GG",
     "index": 67
   },
   {
     "name": "Sutiã menina moça",
     "ref": "208",
-    "price": "14,50",
+    "price": "45,50",
     "sizes": "M, G",
     "index": 68
   },
   {
     "name": "Babydoll infantil",
     "ref": "722",
-    "price": "47,40",
+    "price": "67,40",
     "sizes": "P, M, G",
     "index": 69
   },
